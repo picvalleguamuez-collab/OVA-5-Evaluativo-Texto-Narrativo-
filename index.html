@@ -1,0 +1,2312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NARRATÓN 2.0 · Módulo 5 · Texto Narrativo · UNAD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --unad-blue: #050A30;
+            --unad-blue-light: #0F1A5E;
+            --unad-blue-card: rgba(5, 10, 48, 0.88);
+            --unad-orange: #FF6D00;
+            --unad-orange-light: #FF8C33;
+            --unad-orange-dark: #CC5700;
+            --unad-yellow: #E36414;
+            --unad-yellow-light: #F5A623;
+            --unad-gold: #D4AF37;
+            --unad-text: #F0F4FF;
+            --unad-text-secondary: #A0B4C8;
+            --unad-border: rgba(255, 109, 0, 0.25);
+            --shadow-premium: 0 20px 60px rgba(0,0,0,0.7);
+            --radius-premium: 24px;
+            --transition: all 0.3s cubic-bezier(0.25,0.46,0.45,0.94);
+            --fuente-titulo: 'Inter', sans-serif;
+            --fuente-texto: 'Merriweather', serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: var(--fuente-titulo);
+            background: var(--unad-blue);
+            color: var(--unad-text);
+            min-height: 100vh;
+            background-image: radial-gradient(circle at 20% 30%, rgba(255,109,0,0.06) 0%, transparent 60%),
+                              radial-gradient(circle at 80% 70%, rgba(227,100,20,0.04) 0%, transparent 50%);
+            background-attachment: fixed;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        .glass-card {
+            background: var(--unad-blue-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--unad-border);
+            border-radius: var(--radius-premium);
+            box-shadow: var(--shadow-premium);
+            transition: var(--transition);
+            padding: 28px;
+        }
+        .glass-card:hover {
+            transform: translateY(-4px);
+            background: rgba(5, 10, 48, 0.95);
+            border-color: rgba(255,109,0,0.35);
+        }
+        .btn {
+            display: inline-block;
+            padding: 14px 36px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-family: var(--fuente-titulo);
+        }
+        .btn-primary { background: linear-gradient(135deg, var(--unad-orange), var(--unad-orange-dark)); color: #fff; box-shadow: 0 8px 24px rgba(255,109,0,0.3); }
+        .btn-primary:hover { transform: scale(1.04); box-shadow: 0 12px 32px rgba(255,109,0,0.5); }
+        .btn-secondary { background: linear-gradient(135deg, var(--unad-yellow), var(--unad-yellow-light)); color: #050A30; box-shadow: 0 8px 24px rgba(227,100,20,0.3); }
+        .btn-secondary:hover { transform: scale(1.04); box-shadow: 0 12px 32px rgba(227,100,20,0.5); }
+        .btn-outline { background: transparent; border: 2px solid var(--unad-orange); color: var(--unad-orange); }
+        .btn-outline:hover { background: rgba(255,109,0,0.1); border-color: var(--unad-orange-light); color: var(--unad-orange-light); }
+        .btn-success { background: #2EC4B6; color: #050A30; }
+        .btn-success:hover { transform: scale(1.04); background: #1E9B8E; }
+        .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none !important; }
+        .screen { display: none; animation: fadeSlide 0.6s ease; }
+        .screen.active { display: block; }
+        @keyframes fadeSlide { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        .header {
+            background: rgba(5,10,48,0.95);
+            backdrop-filter: blur(16px);
+            padding: 18px 0;
+            border-bottom: 3px solid var(--unad-orange);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .header .logo-container .unad-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--unad-orange), var(--unad-yellow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .header .logo-container .unad-sub {
+            font-size: 0.7rem;
+            color: var(--unad-text-secondary);
+            letter-spacing: 1px;
+        }
+        .header .logo-container .unad-sub span { color: var(--unad-orange); font-weight: 600; }
+        .header .user-badge {
+            background: rgba(255,255,255,0.04);
+            padding: 6px 20px;
+            border-radius: 60px;
+            color: var(--unad-text);
+            font-weight: 600;
+            font-size: 0.85rem;
+            border: 1px solid var(--unad-border);
+        }
+        .header .user-badge .role-tag {
+            background: var(--unad-orange);
+            color: #050A30;
+            padding: 2px 12px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            margin-left: 8px;
+            font-weight: 700;
+        }
+
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 4px; color: var(--unad-text-secondary); font-size: 0.85rem; }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--unad-border);
+            border-radius: 12px;
+            font-size: 1rem;
+            background: rgba(255,255,255,0.04);
+            color: var(--unad-text);
+            font-family: var(--fuente-titulo);
+        }
+        .form-group input:focus, .form-group select:focus { border-color: var(--unad-orange); outline: none; box-shadow: 0 0 0 4px rgba(255,109,0,0.12); }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+        .game-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-top: 16px; }
+        .game-card {
+            background: rgba(255,255,255,0.04);
+            border-radius: 16px;
+            padding: 20px 16px;
+            text-align: center;
+            border: 1px solid var(--unad-border);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+        }
+        .game-card:hover { background: rgba(255,109,0,0.05); border-color: var(--unad-orange); transform: translateY(-4px); }
+        .game-card.completed { border-color: #2EC4B6; background: rgba(46,196,182,0.05); }
+        .game-card .icon { font-size: 2.8rem; display: block; margin-bottom: 4px; }
+        .game-card .name { font-weight: 700; font-size: 0.9rem; color: var(--unad-text); }
+        .game-card .status { font-size: 0.7rem; color: var(--unad-text-secondary); margin-top: 4px; }
+        .game-card.completed .status { color: #2EC4B6; }
+
+        .progress-bar { width: 100%; height: 6px; background: rgba(255,255,255,0.06); border-radius: 6px; margin: 16px 0; overflow: hidden; }
+        .progress-bar .fill { height: 100%; background: linear-gradient(90deg, var(--unad-orange), var(--unad-yellow)); border-radius: 6px; transition: width 0.5s; }
+
+        .timer-display {
+            font-weight: 700;
+            font-size: 1.6rem;
+            color: var(--unad-orange);
+            background: rgba(0,0,0,0.3);
+            padding: 6px 18px;
+            border-radius: 12px;
+            border: 1px solid var(--unad-border);
+            letter-spacing: 2px;
+        }
+        .timer-display.danger { color: #E84855; animation: pulse 1s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+        .option-btn {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--unad-border);
+            border-radius: 14px;
+            padding: 14px 18px;
+            width: 100%;
+            text-align: left;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--unad-text);
+            margin-bottom: 10px;
+        }
+        .option-btn:hover:not(:disabled) { border-color: var(--unad-orange); background: rgba(255,109,0,0.06); }
+        .option-btn.correct { border-color: #2EC4B6; background: rgba(46,196,182,0.12); color: #2EC4B6; }
+        .option-btn.wrong { border-color: #E84855; background: rgba(232,72,85,0.12); color: #E84855; }
+        .option-btn:disabled { cursor: default; opacity: 0.6; }
+
+        /* ===== MEMORY VISUAL - 8 PARES ===== */
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .memory-card {
+            aspect-ratio: 1;
+            min-height: 120px;
+            background: rgba(255,255,255,0.04);
+            border-radius: 16px;
+            border: 2px solid var(--unad-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            padding: 10px;
+            color: var(--unad-text);
+            position: relative;
+            transform-style: preserve-3d;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            background: linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01));
+        }
+        .memory-card .front, .memory-card .back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            backface-visibility: hidden;
+            padding: 10px;
+            border-radius: 14px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-align: center;
+            word-wrap: break-word;
+            gap: 4px;
+        }
+        .memory-card .front {
+            background: linear-gradient(145deg, rgba(255,109,0,0.15), rgba(255,109,0,0.05));
+            border: 3px solid var(--unad-orange);
+            font-size: 2rem;
+            font-weight: 400;
+            box-shadow: inset 0 0 30px rgba(255,109,0,0.05);
+        }
+        .memory-card .front span { font-size: 0.7rem; color: var(--unad-text-secondary); font-weight: 400; }
+        .memory-card .back {
+            transform: rotateY(180deg);
+            background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+            border: 2px solid var(--unad-border);
+            font-size: 0.85rem;
+        }
+        .memory-card .back .icono-grande { font-size: 2.5rem; display: block; margin-bottom: 4px; }
+        .memory-card .back .texto-concepto { font-size: 0.9rem; font-weight: 700; color: var(--unad-text); }
+        .memory-card.flipped .front { transform: rotateY(180deg); }
+        .memory-card.flipped .back { transform: rotateY(0); }
+        .memory-card.matched .front, .memory-card.matched .back {
+            background: rgba(46,196,182,0.12);
+            border-color: #2EC4B6;
+            opacity: 0.6;
+        }
+
+        /* FROGGY */
+        .froggy-scene {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            height: 420px;
+            margin: 0 auto;
+            background: linear-gradient(180deg, #0a1a3a 0%, #1a3a6a 30%, #2a5a7a 50%, #3a7a4a 70%, #2a5a3a 100%);
+            border-radius: 20px;
+            border: 2px solid var(--unad-border);
+            overflow: hidden;
+        }
+        .froggy-scene .sky {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 55%;
+            background: radial-gradient(ellipse at 30% 20%, #1a3a6a, #0a1a3a);
+        }
+        .froggy-scene .sky .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(2px 2px at 20px 30px, #eee, transparent),
+                              radial-gradient(2px 2px at 40px 70px, #fff, transparent),
+                              radial-gradient(2px 2px at 50px 160px, #ddd, transparent),
+                              radial-gradient(2px 2px at 90px 40px, #fff, transparent),
+                              radial-gradient(2px 2px at 130px 80px, #fff, transparent),
+                              radial-gradient(2px 2px at 160px 30px, #ddd, transparent);
+            background-size: 200px 200px;
+            opacity: 0.3;
+        }
+        .froggy-scene .ground {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 45%;
+            background: linear-gradient(180deg, #3a8a4a, #2a6a3a);
+            border-radius: 0 0 20px 20px;
+        }
+        .froggy-scene .ground::before {
+            content: '🌿🌱🌾🌿🌱🌾🌿🌱🌾🌿';
+            position: absolute;
+            top: -10px;
+            left: 0;
+            width: 100%;
+            font-size: 1.2rem;
+            letter-spacing: 10px;
+            opacity: 0.2;
+        }
+        .froggy-scene .river {
+            position: absolute;
+            bottom: 80px;
+            left: 0;
+            width: 100%;
+            height: 40px;
+            background: linear-gradient(180deg, #1a4a6a, #2a6a8a);
+            border-radius: 10px;
+            opacity: 0.5;
+        }
+        .froggy-scene .river::before {
+            content: '~~~ ~~~ ~~~ ~~~ ~~~';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            transform: translateY(-50%);
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.1);
+            letter-spacing: 20px;
+        }
+        .froggy-player {
+            position: absolute;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 4rem;
+            transition: left 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 10;
+            filter: drop-shadow(0 8px 16px rgba(0,0,0,0.4));
+            animation: frogBounce 1.5s ease-in-out infinite;
+        }
+        @keyframes frogBounce {
+            0%, 100% { transform: translateX(-50%) translateY(0) rotate(-3deg); }
+            50% { transform: translateX(-50%) translateY(-8px) rotate(3deg); }
+        }
+        .froggy-scene .progress-track {
+            position: absolute;
+            bottom: 50px;
+            left: 10%;
+            right: 10%;
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 3px;
+            z-index: 5;
+        }
+        .froggy-scene .progress-track .fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--unad-orange), var(--unad-yellow));
+            border-radius: 3px;
+            transition: width 0.6s ease;
+            box-shadow: 0 0 20px rgba(255,109,0,0.3);
+        }
+        .froggy-scene .progress-label {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.5);
+            z-index: 5;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        /* ===== GLOBOS ===== */
+        .balloon-scene {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            height: 480px;
+            margin: 0 auto;
+            background: linear-gradient(180deg, #0a1a3a 0%, #1a3a6a 25%, #2a5a7a 50%, #4a8a5a 75%, #3a7a4a 100%);
+            border-radius: 20px;
+            border: 2px solid var(--unad-border);
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .balloon-scene .sky {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            background: radial-gradient(ellipse at 30% 20%, #1a3a6a, #0a1a3a);
+        }
+        .balloon-scene .sky .clouds {
+            position: absolute;
+            top: 10%;
+            left: 0;
+            width: 100%;
+            height: 30%;
+            background-image: radial-gradient(ellipse at 10% 50%, rgba(255,255,255,0.05) 0%, transparent 60%),
+                              radial-gradient(ellipse at 30% 30%, rgba(255,255,255,0.04) 0%, transparent 50%),
+                              radial-gradient(ellipse at 60% 40%, rgba(255,255,255,0.03) 0%, transparent 60%),
+                              radial-gradient(ellipse at 85% 20%, rgba(255,255,255,0.04) 0%, transparent 50%);
+        }
+        .balloon-scene .sky .city {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 20%;
+            background: linear-gradient(180deg, transparent, rgba(5,10,48,0.3));
+        }
+        .balloon-scene .sky .city::before {
+            content: '🏙️🏢🏛️🏢🏙️🏢🏛️🏢🏙️';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            font-size: 1.8rem;
+            letter-spacing: 8px;
+            opacity: 0.15;
+        }
+        .balloon-scene .ground {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 40%;
+            background: linear-gradient(180deg, #3a8a4a, #2a6a3a);
+            border-radius: 0 0 20px 20px;
+        }
+        .balloon-scene .ground::before {
+            content: '🌿🌱🌾🌿🌱🌾🌿🌱🌾🌿';
+            position: absolute;
+            top: -12px;
+            left: 0;
+            width: 100%;
+            font-size: 1.4rem;
+            letter-spacing: 12px;
+            opacity: 0.2;
+        }
+        .balloon {
+            position: absolute;
+            font-size: 4.2rem;
+            cursor: pointer;
+            transition: transform 0.15s, opacity 0.3s;
+            animation: floatUpVerySlow 14s ease-in forwards;
+            z-index: 5;
+            filter: drop-shadow(0 8px 20px rgba(0,0,0,0.5));
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .balloon::before {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 20px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.3), transparent);
+            border-radius: 1px;
+        }
+        .balloon:hover { transform: scale(1.12) rotate(-3deg); }
+        .balloon.popped {
+            opacity: 0;
+            pointer-events: none;
+            animation: none;
+        }
+        .balloon .label {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 0.65rem;
+            font-weight: 800;
+            color: #050A30;
+            text-align: center;
+            width: 90px;
+            pointer-events: none;
+            line-height: 1.2;
+            text-shadow: 0 1px 3px rgba(255,255,255,0.5);
+            font-family: var(--fuente-titulo);
+            background: rgba(255,255,255,0.2);
+            padding: 4px 10px;
+            border-radius: 10px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        @keyframes floatUpVerySlow {
+            0% { bottom: -30px; opacity: 0.2; transform: translateX(0) scale(0.7) rotate(0deg); }
+            10% { opacity: 1; transform: translateX(5px) scale(1) rotate(2deg); }
+            50% { transform: translateX(-8px) scale(1.03) rotate(-2deg); }
+            80% { opacity: 1; }
+            100% { bottom: 120%; opacity: 0.1; transform: translateX(12px) scale(0.9) rotate(4deg); }
+        }
+        .balloon:nth-child(1) { animation-duration: 14.5s; animation-delay: 0.5s; left: 8%; }
+        .balloon:nth-child(2) { animation-duration: 15.0s; animation-delay: 1.0s; left: 26%; }
+        .balloon:nth-child(3) { animation-duration: 14.2s; animation-delay: 0.3s; left: 44%; }
+        .balloon:nth-child(4) { animation-duration: 15.5s; animation-delay: 1.5s; left: 62%; }
+        .balloon:nth-child(5) { animation-duration: 14.8s; animation-delay: 0.8s; left: 80%; }
+
+        .balloon-pop-hint {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.4);
+            pointer-events: none;
+            background: rgba(0,0,0,0.2);
+            padding: 6px 18px;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+            font-weight: 600;
+            z-index: 20;
+            letter-spacing: 1px;
+        }
+
+        .insignia { display: inline-block; background: linear-gradient(135deg, var(--unad-orange), var(--unad-yellow)); color: #050A30; padding: 4px 16px; border-radius: 40px; font-weight: 700; font-size: 0.75rem; margin: 4px; }
+        .badge { display: inline-block; padding: 2px 12px; border-radius: 40px; font-size: 0.7rem; font-weight: 700; background: rgba(255,109,0,0.15); color: var(--unad-orange); margin-top: 4px; }
+        .badge.done { background: rgba(46,196,182,0.15); color: #2EC4B6; }
+
+        .reporte-fortalezas { background: rgba(46,196,182,0.06); border-left: 4px solid #2EC4B6; padding: 16px; border-radius: 12px; margin: 8px 0; }
+        .reporte-debilidades { background: rgba(232,72,85,0.06); border-left: 4px solid #E84855; padding: 16px; border-radius: 12px; margin: 8px 0; }
+        .reporte-mejora { background: rgba(255,109,0,0.06); border-left: 4px solid var(--unad-orange); padding: 16px; border-radius: 12px; margin: 8px 0; }
+
+        .creditos-container {
+            background: rgba(5,10,48,0.95);
+            backdrop-filter: blur(12px);
+            padding: 32px 0;
+            margin-top: 60px;
+            border-top: 3px solid var(--unad-orange);
+            text-align: center;
+        }
+        .creditos-container .logo { font-size: 2rem; font-weight: 800; background: linear-gradient(135deg, var(--unad-orange), var(--unad-yellow)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .creditos-container .divider { width: 80px; height: 3px; margin: 12px auto; background: linear-gradient(90deg, var(--unad-orange), var(--unad-yellow)); border-radius: 2px; }
+        .creditos-container .info { font-size: 0.85rem; opacity: 0.8; color: var(--unad-text-secondary); line-height: 1.8; }
+        .creditos-container .highlight { color: var(--unad-orange); font-weight: 600; }
+        .creditos-container .strong { color: var(--unad-text); font-weight: 600; }
+
+        .creditos-inicio {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 16px;
+            border: 1px solid var(--unad-border);
+            text-align: left;
+            font-size: 0.8rem;
+            color: var(--unad-text-secondary);
+            line-height: 1.8;
+        }
+        .creditos-inicio .highlight { color: var(--unad-orange); font-weight: 600; }
+        .creditos-inicio .strong { color: var(--unad-text); font-weight: 600; }
+
+        #fraud-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95);
+            backdrop-filter: blur(20px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+            padding: 20px;
+        }
+        #fraud-overlay.visible { display: flex; }
+        #fraud-overlay .box {
+            background: var(--unad-blue-card);
+            backdrop-filter: blur(20px);
+            border: 2px solid #E84855;
+            padding: 48px;
+            border-radius: 32px;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+        }
+        #fraud-overlay h2 { color: #E84855; font-size: 2rem; margin-bottom: 12px; }
+        #fraud-overlay .penalty-count { font-size: 2.4rem; font-weight: 800; color: var(--unad-orange); }
+
+        @media (max-width: 768px) {
+            .grid-2, .grid-3 { grid-template-columns: 1fr; }
+            .container { padding: 0 16px; }
+            .game-grid { grid-template-columns: 1fr 1fr; }
+            .memory-grid { grid-template-columns: repeat(4, 1fr); gap: 10px; }
+            .memory-card { min-height: 90px; }
+            .memory-card .front { font-size: 1.5rem; }
+            .memory-card .back { font-size: 0.7rem; }
+            .memory-card .back .icono-grande { font-size: 2rem; }
+            .balloon-scene { height: 380px; }
+            .balloon { font-size: 3.2rem; }
+            .balloon .label { font-size: 0.5rem; width: 70px; }
+            .froggy-scene { height: 350px; }
+            .froggy-player { font-size: 3rem; }
+            .header .logo-container .unad-title { font-size: 1.2rem; }
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--unad-blue); }
+        ::-webkit-scrollbar-thumb { background: var(--unad-orange-dark); border-radius: 8px; }
+        .hidden { display: none !important; }
+        .mt-16 { margin-top: 16px; }
+        .mt-24 { margin-top: 24px; }
+        .w-full { width: 100%; }
+        .text-center { text-align: center; }
+        .flex-center { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <div class="logo-container">
+                <div class="unad-title">🏛️ UNAD</div>
+                <div class="unad-sub">Plan Integral de Cobertura con Enfoque Territorial <span>PIC-ET</span></div>
+                <div class="unad-sub" style="font-size:0.65rem; margin-top:2px;">Competencias Comunicativas · <span>Módulo 5: Texto Narrativo</span></div>
+            </div>
+            <div class="user-badge" id="header-user">
+                <i class="fas fa-user-circle"></i> <span id="user-name">Invitado</span>
+                <span class="role-tag" id="user-role">Estudiante</span>
+            </div>
+        </div>
+    </header>
+
+    <div id="app">
+        <div class="container" style="padding-top:30px; padding-bottom:40px;">
+
+            <div id="fraud-overlay">
+                <div class="box">
+                    <h2><i class="fas fa-shield-alt" style="margin-right:12px;"></i>⚠️ ADVERTENCIA ÉTICA</h2>
+                    <p style="color:var(--unad-text-secondary); margin:12px 0;">Has intentado salir de la actividad.</p>
+                    <p style="color:var(--unad-text-muted);">Penalizaciones acumuladas: <span class="penalty-count" id="penalty-count-overlay">0</span></p>
+                    <p style="color:var(--unad-text-secondary); font-size:0.85rem;">Cada infracción resta <strong>0.1 puntos</strong> en tu nota final.</p>
+                    <button class="btn btn-danger" onclick="cerrarOverlay()" style="margin-top:12px; background:#E84855; color:#fff; padding:14px 36px; border-radius:60px; font-weight:700; font-size:0.95rem; border:none; cursor:pointer;">
+                        <i class="fas fa-check"></i> Aceptar y continuar
+                    </button>
+                </div>
+            </div>
+
+            <div id="screen-inicio" class="screen active">
+                <div class="glass-card" style="max-width:750px; margin:0 auto; text-align:center;">
+                    <div style="font-size:3.5rem; margin-bottom:8px;">📚</div>
+                    <h2 style="font-size:2.6rem; background:linear-gradient(135deg, var(--unad-orange), var(--unad-yellow)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">NARRATÓN 2.0</h2>
+                    <p style="font-size:1.1rem; opacity:0.8; color:var(--unad-text-secondary);">El Taller del Relato</p>
+                    <p style="margin:8px 0; color:var(--unad-text-secondary); font-size:0.9rem;">Módulo 5 · Texto Narrativo</p>
+                    <div style="display:flex; flex-direction:column; gap:12px; margin:16px 0;">
+                        <button class="btn btn-primary" onclick="mostrarRegistro()"><i class="fas fa-play"></i> Comenzar viaje</button>
+                        <button class="btn btn-secondary" onclick="mostrarPanelDocente()"><i class="fas fa-chalkboard-teacher"></i> Panel Docente</button>
+                    </div>
+                    <div class="creditos-inicio">
+                        <p style="text-align:center; font-size:0.9rem; color:var(--unad-orange); font-weight:700; margin-bottom:8px;">📋 CRÉDITOS</p>
+                        <p><span class="strong">UNAD:</span> Universidad Nacional Abierta y a Distancia</p>
+                        <p><span class="strong">VIDER:</span> Vicerrectoría de Inclusión Social para el Desarrollo Regional y Proyección Comunitaria</p>
+                        <p><span class="strong">PAEBM:</span> Programa de Alfabetización, Educación Básica y Media para Jóvenes y Adultos</p>
+                        <p><span class="strong">SISSU:</span> Sistema de Servicio Social Unadista</p>
+                        <p><span class="strong">SINEP:</span> Sistema Nacional de Educación Permanente</p>
+                        <p><span class="strong">PIC-ET:</span> Plan Integral de Cobertura con Enfoque Integral</p>
+                        <p style="margin-top:6px; border-top:1px solid var(--unad-border); padding-top:6px;">
+                            <span class="highlight">Docente:</span> Stiven Eduardo T. Bermúdez · <span class="highlight">Lic. En Lengua Castellana</span>
+                        </p>
+                        <p><span class="highlight">UDR-ZONA SUR</span> · Valle del Guamuez · <span class="highlight">Año 2026</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="screen-registro" class="screen">
+                <div class="glass-card" style="max-width:650px; margin:0 auto;">
+                    <h2 style="color:var(--unad-orange);"><i class="fas fa-user-graduate"></i> Registro de Estudiante</h2>
+                    <form id="form-registro" onsubmit="registrarEstudiante(event)">
+                        <div class="grid-2">
+                            <div class="form-group"><label>Nombres</label><input type="text" id="reg-nombres" required placeholder="María José"></div>
+                            <div class="form-group"><label>Apellidos</label><input type="text" id="reg-apellidos" required placeholder="Pérez Gómez"></div>
+                        </div>
+                        <div class="grid-2">
+                            <div class="form-group"><label>Grado</label><select id="reg-grado" required><option value="">Seleccionar</option><option value="10°">10°</option><option value="11°">11°</option></select></div>
+                            <div class="form-group"><label>Género</label><select id="reg-genero" required><option value="">Seleccionar</option><option value="Masculino">Masculino</option><option value="Femenino">Femenino</option></select></div>
+                        </div>
+                        <div class="form-group">
+                            <label>Institución Educativa</label>
+                            <select id="reg-institucion" required>
+                                <option value="">Seleccionar</option>
+                                <option value="IE LA LIBERTAD">IE LA LIBERTAD</option>
+                                <option value="IE LA LIBERTAD NOCTURNA">IE LA LIBERTAD NOCTURNA</option>
+                                <option value="IERJAS-EL PLACER">IERJAS-EL PLACER</option>
+                                <option value="IER EL CAIRO">IER EL CAIRO</option>
+                                <option value="IE VALLE DEL GUAMUEZ">IE VALLE DEL GUAMUEZ</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-full"><i class="fas fa-check-circle"></i> Iniciar viaje</button>
+                    </form>
+                    <button class="btn btn-outline mt-16 w-full" onclick="mostrarPantalla('screen-inicio')"><i class="fas fa-arrow-left"></i> Volver</button>
+                </div>
+            </div>
+
+            <div id="screen-menu" class="screen">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+                    <h2 style="color:var(--unad-orange);"><i class="fas fa-gamepad"></i> Taller de Juegos</h2>
+                    <div style="display:flex; gap:12px; align-items:center;">
+                        <span style="font-size:0.9rem; opacity:0.7; color:var(--unad-text-secondary);"><i class="fas fa-star"></i> <span id="star-count">0</span>/8</span>
+                        <button class="btn btn-outline" onclick="cerrarSesion()" style="padding:8px 20px; font-size:0.8rem;"><i class="fas fa-sign-out-alt"></i> Salir</button>
+                    </div>
+                </div>
+                <div class="progress-bar"><div class="fill" id="progress-bar-menu" style="width:0%;"></div></div>
+                <p style="opacity:0.6; margin-bottom:16px; color:var(--unad-text-secondary);">Completa los 8 juegos para dominar la narrativa.</p>
+                <div class="game-grid" id="game-grid"></div>
+                <div id="insignias-container" style="margin-top:20px; display:flex; flex-wrap:wrap; gap:8px; justify-content:center;"></div>
+            </div>
+
+            <div id="screen-actividad" class="screen">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+                    <h2 id="act-title" style="color:var(--unad-orange);"><i class="fas fa-play"></i> Actividad</h2>
+                    <div class="flex-center">
+                        <span class="timer-display" id="act-timer">⏱️ 00:00</span>
+                        <button class="btn btn-outline" onclick="salirActividad()" style="padding:8px 20px; font-size:0.8rem;"><i class="fas fa-times"></i> Salir</button>
+                    </div>
+                </div>
+                <div id="act-content"></div>
+            </div>
+
+            <div id="screen-panel-docente" class="screen">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+                    <h2 style="color:var(--unad-orange);"><i class="fas fa-chart-pie"></i> Panel Docente</h2>
+                    <button class="btn btn-outline" onclick="cerrarSesion()"><i class="fas fa-sign-out-alt"></i> Cerrar sesión</button>
+                </div>
+                <p style="opacity:0.7; color:var(--unad-text-secondary);">Seguimiento de estudiantes - Promedio final de todas las actividades.</p>
+                <div class="glass-card mt-24" style="padding:20px; overflow-x:auto;">
+                    <table style="width:100%; border-collapse:collapse; font-size:0.85rem;">
+                        <thead><tr><th>Estudiante</th><th>Institución</th><th>Grado</th><th>Promedio Final</th><th>Juegos</th></tr></thead>
+                        <tbody id="docente-tbody"></tbody>
+                    </table>
+                </div>
+                <button class="btn btn-secondary mt-16" onclick="exportarReporte()"><i class="fas fa-file-export"></i> Exportar CSV</button>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="creditos-container">
+        <div class="container">
+            <div class="logo"><i class="fas fa-graduation-cap"></i> UNAD</div>
+            <div class="divider"></div>
+            <div class="info"><span class="strong">Universidad Nacional Abierta y a Distancia</span></div>
+            <div class="info">Vicerrectoría de Inclusión Social para el Desarrollo Regional y Proyección Comunitaria <span class="highlight">(VIDER)</span></div>
+            <div class="info"><span class="highlight">PAEBM</span> · Programa de Alfabetización, Educación Básica y Media para Jóvenes y Adultos</div>
+            <div class="info"><span class="highlight">SISSU</span> · Sistema de Servicio Social Unadista</div>
+            <div class="info"><span class="highlight">SINEP</span> · Sistema Nacional de Educación Permanente</div>
+            <div class="info"><span class="highlight">PIC-ET</span> · Plan Integral de Cobertura con Enfoque Integral</div>
+            <div class="divider"></div>
+            <div class="info"><span class="highlight">Docente:</span> Stiven Eduardo T. Bermúdez · <span class="highlight">Lic. En Lengua Castellana</span></div>
+            <div class="info"><span class="highlight">UDR-ZONA SUR</span> · Valle del Guamuez · <span class="highlight">Año 2026</span></div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        //  SISTEMA DE SONIDOS
+        // ============================================================
+        class SoundFX {
+            constructor() {
+                this.ctx = null;
+                try {
+                    this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+                } catch (e) {}
+            }
+
+            play(freq, duration, type = 'sine', volume = 0.25) {
+                if (!this.ctx) return;
+                try {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = type;
+                    osc.frequency.value = freq;
+                    gain.gain.setValueAtTime(volume, this.ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start();
+                    osc.stop(this.ctx.currentTime + duration);
+                } catch (e) {}
+            }
+
+            correct() {
+                this.play(523, 0.1);
+                setTimeout(() => this.play(659, 0.1), 120);
+                setTimeout(() => this.play(784, 0.15), 240);
+            }
+            wrong() {
+                this.play(330, 0.2, 'sawtooth', 0.15);
+                setTimeout(() => this.play(277, 0.25, 'sawtooth', 0.15), 250);
+            }
+            click() { this.play(800, 0.05, 'sine', 0.15); }
+            timeout() {
+                this.play(200, 0.3, 'square', 0.15);
+                setTimeout(() => this.play(150, 0.4, 'square', 0.15), 350);
+            }
+            victory() {
+                [523, 587, 659, 784].forEach((f, i) => {
+                    setTimeout(() => this.play(f, 0.15), i * 150);
+                });
+            }
+            defeat() {
+                this.play(300, 0.25, 'sawtooth', 0.15);
+                setTimeout(() => this.play(250, 0.3, 'sawtooth', 0.15), 300);
+                setTimeout(() => this.play(200, 0.4, 'sawtooth', 0.15), 600);
+            }
+            tick() { this.play(1000, 0.04, 'sine', 0.08); }
+            pop() {
+                this.play(600, 0.08, 'sawtooth', 0.2);
+                setTimeout(() => this.play(400, 0.06, 'sawtooth', 0.15), 80);
+            }
+            flip() { this.play(900, 0.06, 'sine', 0.1); }
+            match() {
+                this.play(500, 0.08);
+                setTimeout(() => this.play(700, 0.08), 100);
+                setTimeout(() => this.play(900, 0.1), 200);
+            }
+        }
+
+        const sound = new SoundFX();
+
+        // ============================================================
+        //  8 JUEGOS - TODOS CON TIEMPO
+        // ============================================================
+        const JUEGOS = [{
+            id: 0,
+            nombre: 'Adivinanza Visual',
+            icono: '🕵️',
+            desc: 'Asocia imágenes con conceptos narrativos',
+            insignia: 'Detective visual',
+            tipo: 'adivinanza',
+            tiempo: 180,
+            data: {
+                items: [
+                    { imagen: '📖', concepto: 'Texto narrativo', pista: 'Contiene una historia' },
+                    { imagen: '⏳', concepto: 'Tiempo narrativo', pista: 'Orden y duración' },
+                    { imagen: '🗺️', concepto: 'Espacio narrativo', pista: 'Lugar donde ocurre la acción' },
+                    { imagen: '👤', concepto: 'Narrador', pista: 'Quien cuenta la historia' },
+                    { imagen: '🎭', concepto: 'Personaje', pista: 'Quien actúa en la historia' },
+                    { imagen: '🧩', concepto: 'Trama', pista: 'Configuración artística' },
+                    { imagen: '📜', concepto: 'Historia', pista: 'Material inerte cronológico' },
+                    { imagen: '🎯', concepto: 'Argumento', pista: 'Hechos en orden lógico' },
+                    { imagen: '🔄', concepto: 'Analepsis', pista: 'Viaje al pasado' },
+                    { imagen: '⏩', concepto: 'Prolepsis', pista: 'Anticipación del futuro' }
+                ]
+            },
+            autores: ['Garrido Domínguez', 'Cancino Peña'],
+            conceptos_clave: ['Texto narrativo', 'Trama', 'Historia', 'Argumento', 'Analepsis', 'Prolepsis']
+        }, {
+            id: 1,
+            nombre: 'Completar Frases',
+            icono: '✍️',
+            desc: 'Escribe la palabra que falta (pista en forma de acertijo)',
+            insignia: 'Escriba experto',
+            tipo: 'completar',
+            tiempo: 240,
+            data: {
+                frases: [
+                    { texto: 'La _________ es la configuración artística del material narrativo.',
+                        respuesta: 'trama', pista_acertijo: 'También llamada intriga, es el arte de organizar los hechos.' },
+                    { texto: 'El _________ es el ser de ficción que actúa como filtro de la información.',
+                        respuesta: 'narrador', pista_acertijo: 'No es el autor real, es quien teje las palabras.' },
+                    { texto: 'La _________ es el material inerte organizado cronológicamente.',
+                        respuesta: 'historia', pista_acertijo: 'Opuesto a trama, son los hechos en su orden natural.' },
+                    { texto: 'El _________ es el conjunto de hechos narrados en orden lógico.',
+                        respuesta: 'argumento', pista_acertijo: 'Presenta el conflicto central con coherencia.' },
+                    { texto: 'La _________ es la idea central oculta que el lector debe decantar.',
+                        respuesta: 'tema', pista_acertijo: 'Mensaje profundo que subyace en la historia.' },
+                    { texto: 'La _________ es un viaje al pasado para dar contexto.',
+                        respuesta: 'analepsis', pista_acertijo: 'También llamado flashback, regresa en el tiempo.' },
+                    { texto: 'La _________ es una anticipación de hechos futuros.',
+                        respuesta: 'prolepsis', pista_acertijo: 'También llamado flashforward, salta al futuro.' },
+                    { texto: 'El _________ es la fusión de coordenadas espacio-temporales.',
+                        respuesta: 'cronotopo', pista_acertijo: 'Concepto de Bajtín, une espacio y tiempo.' },
+                    { texto: 'La _________ externa actúa como una cámara que solo registra lo visible.',
+                        respuesta: 'focalización', pista_acertijo: 'Punto de vista que mira desde fuera.' },
+                    { texto: 'El _________ directo reproduce textualmente las palabras del personaje.',
+                        respuesta: 'estilo', pista_acertijo: 'Modelo de cita que usa comillas y diálogo.' }
+                ]
+            },
+            autores: ['Garrido Domínguez', 'Cancino Peña', 'Genette', 'Bajtín'],
+            conceptos_clave: ['Trama', 'Narrador', 'Historia', 'Argumento', 'Tema', 'Analepsis', 'Prolepsis',
+                'Cronotopo', 'Focalización', 'Estilo directo'
+            ]
+        }, {
+            id: 2,
+            nombre: 'Ordenar Filas',
+            icono: '📊',
+            desc: 'Coloca en el orden correcto',
+            insignia: 'Organizador',
+            tipo: 'ordenar',
+            tiempo: 180,
+            data: {
+                filas: [
+                    { items: ['Introducción', 'Desarrollo', 'Conclusión'], orden: [0, 1, 2],
+                        contexto: 'Ordena las partes estructurales de un texto argumentativo.' },
+                    { items: ['Historia', 'Trama', 'Argumento'], orden: [0, 1, 2],
+                        contexto: 'Ordena los conceptos desde el material inerte hasta la organización lógica.' },
+                    { items: ['Analepsis', 'Elipsis', 'Prolepsis'], orden: [0, 2, 1],
+                        contexto: 'Ordena los recursos temporales: del viaje al pasado, a la omisión y la anticipación.' },
+                    { items: ['Focalización cero', 'Focalización interna', 'Focalización externa'], orden: [0, 1,
+                            2
+                        ],
+                        contexto: 'Ordena los tipos de punto de vista narrativo: del que más sabe al que menos sabe.' },
+                    { items: ['Exordium', 'Narratio', 'Argumentatio', 'Peroratio'], orden: [0, 1, 2, 3],
+                        contexto: 'Ordena las partes de la estructura clásica del discurso argumentativo.' }
+                ]
+            },
+            autores: ['Garrido Domínguez', 'Genette', 'Martínez Ezquerro'],
+            conceptos_clave: ['Estructura narrativa', 'Focalización', 'Analepsis', 'Elipsis', 'Exordium']
+        }, {
+            id: 3,
+            nombre: 'Froggy Crossing',
+            icono: '🐸',
+            desc: 'Salta respondiendo preguntas',
+            insignia: 'Saltador de la verdad',
+            tipo: 'froggy',
+            tiempo: 300,
+            data: {
+                preguntas: [{
+                    q: '¿Qué es la analepsis?',
+                    opts: ['Viaje al pasado', 'Anticipación del futuro', 'Omisión de tiempo',
+                        'Repetición de eventos', 'Fusión espacio-temporal', 'Estilo de cita'
+                    ],
+                    correcta: 0
+                }, {
+                    q: '¿Qué tipo de focalización es el narrador omnisciente?',
+                    opts: ['Focalización cero', 'Focalización interna', 'Focalización externa',
+                        'Focalización mixta', 'Focalización parcial', 'Focalización total'
+                    ],
+                    correcta: 0
+                }, {
+                    q: '¿Qué técnica excluye escenas innecesarias?',
+                    opts: ['Analepsis', 'Prolepsis', 'Elipsis', 'Condensación', 'Flashback', 'Flashforward'
+                    ],
+                    correcta: 2
+                }, {
+                    q: '¿Quién definió la distinción entre historia y trama?',
+                    opts: ['Garrido Domínguez', 'Cancino Peña', 'Núñez Ramos', 'Genette', 'Bajtín',
+                        'Martínez Ezquerro'
+                    ],
+                    correcta: 0
+                }, {
+                    q: '¿Qué es el cronotopo?',
+                    opts: ['Fusión espacio-temporal', 'Tipo de narrador', 'Estrategia de cita',
+                        'Género literario', 'Estructura narrativa', 'Elemento del relato'
+                    ],
+                    correcta: 0
+                }, {
+                    q: '¿Qué modelo de cita reproduce textualmente las palabras?',
+                    opts: ['Estilo directo', 'Estilo indirecto', 'Estilo indirecto libre',
+                        'Monólogo interior', 'Diálogo externo', 'Discurso indirecto'
+                    ],
+                    correcta: 0
+                }, {
+                    q: '¿Qué es la prolepsis?',
+                    opts: ['Anticipación de hechos futuros', 'Viaje al pasado', 'Omisión de tiempo',
+                        'Repetición de eventos', 'Fusión espacio-temporal', 'Estilo de cita'
+                    ],
+                    correcta: 0
+                }, {
+                    q: '¿Qué autor habla de "texto en sentido pleno"?',
+                    opts: ['Núñez Ramos', 'Cancino Peña', 'Garrido Domínguez', 'Genette', 'Bajtín',
+                        'Martínez Ezquerro'
+                    ],
+                    correcta: 0
+                }, {
+                    q: '¿Qué es un actante pasivo?',
+                    opts: ['Sobre quien recae la acción', 'Quien protagoniza', 'El narrador', 'El lector',
+                        'El autor', 'El editor'
+                    ],
+                    correcta: 0
+                }, {
+                    q: '¿Qué es la elipsis?',
+                    opts: ['Omisión de tiempo', 'Viaje al pasado', 'Anticipación del futuro',
+                        'Repetición de eventos', 'Fusión espacio-temporal', 'Estilo de cita'
+                    ],
+                    correcta: 0
+                }]
+            },
+            autores: ['Garrido Domínguez', 'Genette', 'Cancino Peña', 'Núñez Ramos'],
+            conceptos_clave: ['Analepsis', 'Focalización', 'Elipsis', 'Cronotopo', 'Prolepsis', 'Actante pasivo']
+        }, {
+            id: 4,
+            nombre: 'Memory Visual',
+            icono: '🧠',
+            desc: 'Empareja concepto con su imagen representativa',
+            insignia: 'Memoria visual',
+            tipo: 'memoryvisual',
+            tiempo: 120, // AHORA CON TIEMPO
+            data: {
+                pares: [
+                    { texto: 'Narrador', icono: '👤' },
+                    { texto: 'Trama', icono: '🧩' },
+                    { texto: 'Historia', icono: '📜' },
+                    { texto: 'Tiempo narrativo', icono: '⏳' },
+                    { texto: 'Espacio narrativo', icono: '🗺️' },
+                    { texto: 'Personaje', icono: '🎭' },
+                    { texto: 'Analepsis', icono: '🔄' },
+                    { texto: 'Prolepsis', icono: '⏩' }
+                ]
+            },
+            autores: ['Garrido Domínguez', 'Cancino Peña'],
+            conceptos_clave: ['Narrador', 'Trama', 'Historia', 'Tiempo', 'Espacio', 'Personaje', 'Analepsis',
+                'Prolepsis'
+            ]
+        }, {
+            id: 5,
+            nombre: 'Ordenar Palabras',
+            icono: '🔀',
+            desc: 'Ordena las letras para formar la palabra',
+            insignia: 'Descifrador',
+            tipo: 'anagrama',
+            tiempo: 120,
+            data: {
+                palabras: [
+                    { desordenada: 'ARTORAN', correcta: 'NARRADOR', pista: 'Quien cuenta la historia',
+                        definicion: 'Ser de ficción que actúa como filtro de la información en el relato.' },
+                    { desordenada: 'MATRA', correcta: 'TRAMA', pista: 'Configuración artística',
+                        definicion: 'Organización artística de los hechos narrativos (intriga).' },
+                    { desordenada: 'ORISTAHI', correcta: 'HISTORIA', pista: 'Material inerte cronológico',
+                        definicion: 'Conjunto de hechos en orden cronológico, sin organización artística.' },
+                    { desordenada: 'MUENOARG', correcta: 'ARGUMENTO', pista: 'Hechos en orden lógico',
+                        definicion: 'Estructura lógica de los hechos que presenta el conflicto central.' },
+                    { desordenada: 'MAET', correcta: 'TEMA', pista: 'Idea central oculta',
+                        definicion: 'Mensaje profundo que el lector debe decantar de la historia.' },
+                    { desordenada: 'POTONOCRO', correcta: 'CRONOTOPO', pista: 'Fusión espacio-temporal',
+                        definicion: 'Unidad indisoluble de coordenadas espacio-temporales (Bajtín).' },
+                    { desordenada: 'SISPELAN', correcta: 'ANALEPSIS', pista: 'Viaje al pasado',
+                        definicion: 'Recurso narrativo que retrocede en el tiempo (flashback).' },
+                    { desordenada: 'SISPELORP', correcta: 'PROLEPSIS', pista: 'Anticipación del futuro',
+                        definicion: 'Recurso narrativo que avanza en el tiempo (flashforward).' },
+                    { desordenada: 'SISPELI', correcta: 'ELIPSIS', pista: 'Omisión de tiempo',
+                        definicion: 'Supresión de tiempo narrativo para acelerar el ritmo.' },
+                    { desordenada: 'CIONZACALIFO', correcta: 'FOCALIZACION', pista: 'Punto de vista narrativo',
+                        definicion: 'Perspectiva desde la que se narra la historia (Genette).' }
+                ]
+            },
+            autores: ['Garrido Domínguez', 'Bajtín', 'Cancino Peña', 'Genette'],
+            conceptos_clave: ['Narrador', 'Trama', 'Historia', 'Argumento', 'Tema', 'Cronotopo', 'Analepsis',
+                'Prolepsis', 'Elipsis', 'Focalización'
+            ]
+        }, {
+            id: 6,
+            nombre: 'Acertijo Visual',
+            icono: '🎨',
+            desc: 'Conecta representaciones visuales con conceptos',
+            insignia: 'Intérprete visual',
+            tipo: 'acertijo',
+            tiempo: 180,
+            data: {
+                items: [
+                    { visual: '🔍+📖', concepto: 'Comprensión lectora', pista: 'Buscar significado en el texto' },
+                    { visual: '⏳+🔄', concepto: 'Tiempo cíclico', pista: 'El tiempo se repite' },
+                    { visual: '🗺️+🏰', concepto: 'Espacio narrativo', pista: 'Lugar donde ocurre la acción' },
+                    { visual: '👤+💬', concepto: 'Narrador', pista: 'Quien cuenta la historia' },
+                    { visual: '🧩+🎯', concepto: 'Trama y argumento', pista: 'Organización de la historia' },
+                    { visual: '🔄+📖', concepto: 'Analepsis', pista: 'Viaje al pasado en la historia' },
+                    { visual: '⏩+📖', concepto: 'Prolepsis', pista: 'Anticipación en la historia' },
+                    { visual: '⏭️+📖', concepto: 'Elipsis', pista: 'Omisión de tiempo' },
+                    { visual: '🌀+🗺️', concepto: 'Cronotopo', pista: 'Fusión espacio-temporal' },
+                    { visual: '🎭+📖', concepto: 'Personaje', pista: 'Quien actúa en la historia' }
+                ]
+            },
+            autores: ['Garrido Domínguez', 'Cancino Peña', 'Bajtín', 'Genette'],
+            conceptos_clave: ['Espacio narrativo', 'Narrador', 'Trama', 'Argumento', 'Analepsis', 'Prolepsis',
+                'Elipsis', 'Cronotopo', 'Personaje'
+            ]
+        }, {
+            id: 7,
+            nombre: 'Explotando Globos',
+            icono: '🎈',
+            desc: 'Explota globos respondiendo preguntas',
+            insignia: 'Globólogo',
+            tipo: 'globos',
+            tiempo: 240,
+            data: {
+                preguntas: [{
+                    q: '¿Qué autor habla de "texto en sentido pleno"?',
+                    opts: ['Núñez Ramos', 'Cancino Peña', 'Garrido Domínguez', 'Genette', 'Bajtín',
+                        'Martínez Ezquerro'
+                    ],
+                    correcta: 0
+                }, {
+                    q: '¿Cuál es la característica principal del cuento?',
+                    opts: ['Brevedad y argumento sencillo', 'Extensa ficción en prosa',
+                        'Información de interés general', 'Fusión espacio-temporal',
+                        'Estructura compleja', 'Diálogo extenso'
+                    ],
+                    correcta: 0
+                }, {
+                    q: '¿Qué tipo de narrador sabe más que los personajes?',
+                    opts: ['Omnisciente', 'Testigo', 'Protagonista', 'Cámara', 'Reflector', 'Neutral'],
+                    correcta: 0
+                }, {
+                    q: '¿Qué es la prolepsis?',
+                    opts: ['Anticipación de hechos futuros', 'Viaje al pasado', 'Omisión de tiempo',
+                        'Repetición de eventos', 'Fusión espacio-temporal', 'Estilo de cita'
+                    ],
+                    correcta: 0
+                }, {
+                    q: '¿Qué modelo de cita reproduce textualmente?',
+                    opts: ['Estilo directo', 'Estilo indirecto', 'Estilo indirecto libre',
+                        'Monólogo interior', 'Diálogo externo', 'Discurso indirecto'
+                    ],
+                    correcta: 0
+                }, {
+                    q: '¿Quién propuso orden, duración y frecuencia?',
+                    opts: ['Genette', 'Garrido Domínguez', 'Cancino Peña', 'Núñez Ramos', 'Bajtín',
+                        'Martínez Ezquerro'
+                    ],
+                    correcta: 0
+                }, {
+                    q: '¿Qué es un actante pasivo?',
+                    opts: ['Sobre quien recae la acción', 'Quien protagoniza', 'El narrador', 'El lector',
+                        'El autor', 'El editor'
+                    ],
+                    correcta: 0
+                }, {
+                    q: '¿Qué técnica resume periodos dilatados?',
+                    opts: ['Condensación', 'Elipsis', 'Analepsis', 'Prolepsis', 'Flashback', 'Flashforward'
+                    ],
+                    correcta: 0
+                }, {
+                    q: '¿Qué autor define el personaje como "signo complejo"?',
+                    opts: ['Garrido Domínguez', 'Cancino Peña', 'Núñez Ramos', 'Genette', 'Bajtín',
+                        'Martínez Ezquerro'
+                    ],
+                    correcta: 0
+                }, {
+                    q: '¿Qué es el estilo indirecto libre?',
+                    opts: ['Fusión de voces sin señales externas', 'Reproducción textual',
+                        'Paráfrasis del narrador', 'Diálogo interno', 'Discurso directo',
+                        'Monólogo interior'
+                    ],
+                    correcta: 0
+                }]
+            },
+            autores: ['Núñez Ramos', 'Cancino Peña', 'Garrido Domínguez', 'Genette', 'Bajtín', 'Martínez Ezquerro'],
+            conceptos_clave: ['Texto en sentido pleno', 'Cuento', 'Prolepsis', 'Estilo directo', 'Actante pasivo',
+                'Condensación', 'Personaje', 'Estilo indirecto libre', 'Omnisciente', 'Elipsis'
+            ]
+        }];
+
+        // ============================================================
+        //  ESTADO GLOBAL
+        // ============================================================
+        let usuario = null;
+        let progreso = {};
+        let estudiantes = JSON.parse(localStorage.getItem('estudiantes_narraton2')) || [];
+        let juegoActual = null;
+        let timerInterval = null;
+        let tiempoRestante = 0;
+        let tiempoTotal = 0;
+        let actividadEnCurso = false;
+        let penalizaciones = 0;
+        let respuestaParcial = {};
+        let overlayVisible = false;
+
+        // ============================================================
+        //  SISTEMA ANTI-FRAUDE (0.1 por infracción)
+        // ============================================================
+        function initFraudDetection() {
+            document.addEventListener('keydown', (e) => {
+                if (actividadEnCurso) {
+                    if (e.key === 'PrintScreen' || e.key === 'F12' || (e.ctrlKey && ['c', 'u', 'a', 's', 'p']
+                            .includes(e.key.toLowerCase()))) {
+                        e.preventDefault();
+                        registrarFraude();
+                    }
+                }
+            });
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden && actividadEnCurso && !overlayVisible) registrarFraude();
+            });
+            window.addEventListener('blur', () => {
+                if (actividadEnCurso && !document.hidden && !overlayVisible) registrarFraude();
+            });
+            document.addEventListener('contextmenu', (e) => { if (actividadEnCurso) { e.preventDefault();
+                    registrarFraude(); } });
+            document.addEventListener('copy', (e) => { if (actividadEnCurso) { e.preventDefault();
+                    registrarFraude(); } });
+            document.addEventListener('paste', (e) => { if (actividadEnCurso) { e.preventDefault();
+                    registrarFraude(); } });
+        }
+
+        function registrarFraude() {
+            if (!actividadEnCurso) return;
+            penalizaciones += 0.1; // 0.1 décimas por infracción
+            overlayVisible = true;
+            document.getElementById('penalty-count-overlay').textContent = penalizaciones.toFixed(1);
+            document.getElementById('fraud-overlay').classList.add('visible');
+            if (timerInterval) { clearInterval(timerInterval);
+                timerInterval = null; }
+        }
+
+        function cerrarOverlay() {
+            document.getElementById('fraud-overlay').classList.remove('visible');
+            overlayVisible = false;
+            if (actividadEnCurso && tiempoRestante > 0 && !timerInterval) iniciarTemporizador();
+            window.focus();
+        }
+
+        // ============================================================
+        //  NAVEGACIÓN
+        // ============================================================
+        function mostrarPantalla(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function mostrarRegistro() { mostrarPantalla('screen-registro'); }
+
+        function cerrarSesion() {
+            if (confirm('¿Seguro que deseas salir?')) {
+                if (timerInterval) clearInterval(timerInterval);
+                actividadEnCurso = false;
+                usuario = null;
+                document.getElementById('user-name').textContent = 'Invitado';
+                document.getElementById('user-role').textContent = 'Estudiante';
+                mostrarPantalla('screen-inicio');
+            }
+        }
+
+        function salirActividad() {
+            if (confirm('¿Salir de la actividad? Perderás el progreso actual.')) {
+                if (timerInterval) clearInterval(timerInterval);
+                actividadEnCurso = false;
+                document.getElementById('fraud-overlay').classList.remove('visible');
+                overlayVisible = false;
+                mostrarPantalla('screen-menu');
+                renderMenu();
+            }
+        }
+
+        function mostrarPanelDocente() {
+            mostrarPantalla('screen-panel-docente');
+            renderPanelDocente();
+        }
+
+        // ============================================================
+        //  REGISTRO
+        // ============================================================
+        function registrarEstudiante(e) {
+            e.preventDefault();
+            const nombres = document.getElementById('reg-nombres').value.trim();
+            const apellidos = document.getElementById('reg-apellidos').value.trim();
+            const grado = document.getElementById('reg-grado').value;
+            const genero = document.getElementById('reg-genero').value;
+            const institucion = document.getElementById('reg-institucion').value;
+            if (!nombres || !apellidos || !grado || !genero || !institucion) { alert('Completa todos los campos.');
+                return; }
+
+            let existente = estudiantes.find(e =>
+                e.nombres === nombres && e.apellidos === apellidos && e.institucion === institucion
+            );
+            if (existente) {
+                usuario = existente;
+                progreso = usuario.progreso || {};
+            } else {
+                usuario = { id: Date.now(), nombres, apellidos, grado, genero, institucion, progreso: {}, insignias: [] };
+                estudiantes.push(usuario);
+                localStorage.setItem('estudiantes_narraton2', JSON.stringify(estudiantes));
+                progreso = {};
+            }
+            document.getElementById('user-name').textContent = `${nombres} ${apellidos}`;
+            document.getElementById('user-role').textContent = 'Estudiante';
+            mostrarPantalla('screen-menu');
+            renderMenu();
+        }
+
+        // ============================================================
+        //  MENÚ
+        // ============================================================
+        function renderMenu() {
+            const grid = document.getElementById('game-grid');
+            grid.innerHTML = '';
+            const prog = usuario ? usuario.progreso || {} : {};
+            let completados = 0;
+            let estrellas = 0;
+
+            JUEGOS.forEach((juego, idx) => {
+                const done = prog[juego.id] && prog[juego.id].completado;
+                if (done) { completados++;
+                    estrellas += 1; }
+                const card = document.createElement('div');
+                card.className = 'game-card' + (done ? ' completed' : '');
+                card.innerHTML = `
+                    <span class="icon">${juego.icono}</span>
+                    <div class="name">${juego.nombre}</div>
+                    <span class="badge ${done ? 'done' : ''}">${done ? '✅ Completado' : '🔓 Disponible'}</span>
+                    <div class="status">${done ? '🏅 ' + juego.insignia : ''}</div>
+                `;
+                card.addEventListener('click', () => iniciarJuego(idx));
+                grid.appendChild(card);
+            });
+
+            document.getElementById('star-count').textContent = estrellas;
+            document.getElementById('progress-bar-menu').style.width = `${(completados/JUEGOS.length)*100}%`;
+
+            const insigniasContainer = document.getElementById('insignias-container');
+            insigniasContainer.innerHTML = '';
+            if (usuario && usuario.insignias && usuario.insignias.length > 0) {
+                insigniasContainer.innerHTML =
+                    '<p style="font-size:0.8rem; color:var(--unad-text-secondary); width:100%; text-align:center;">🏅 Tus insignias</p>';
+                usuario.insignias.forEach(ins => {
+                    const span = document.createElement('span');
+                    span.className = 'insignia';
+                    span.textContent = `🏅 ${ins}`;
+                    insigniasContainer.appendChild(span);
+                });
+            }
+        }
+
+        // ============================================================
+        //  INICIAR JUEGO
+        // ============================================================
+        function iniciarJuego(id) {
+            const juego = JUEGOS[id];
+            juegoActual = juego;
+            penalizaciones = 0;
+            respuestaParcial = {};
+            document.getElementById('act-title').innerHTML = `<i class="fas fa-${juego.icono}"></i> ${juego.nombre}`;
+            const container = document.getElementById('act-content');
+            container.innerHTML = '';
+            mostrarPantalla('screen-actividad');
+
+            let instrucciones = '';
+            switch (juego.tipo) {
+                case 'adivinanza':
+                    instrucciones = 'Observa el ícono, selecciona el concepto correcto.';
+                    break;
+                case 'completar':
+                    instrucciones = 'Escribe la palabra que falta. Si fallas, recibirás una pista en forma de acertijo.';
+                    break;
+                case 'ordenar':
+                    instrucciones = 'Arrastra los elementos al orden correcto. Lee el contexto para saber qué organizar.';
+                    break;
+                case 'froggy':
+                    instrucciones = 'Responde las preguntas para que la rana avance.';
+                    break;
+                case 'memoryvisual':
+                    instrucciones = 'Encuentra las 8 parejas: concepto ↔ ícono. Voltea las cartas para descubrirlas.';
+                    break;
+                case 'anagrama':
+                    instrucciones = 'Ordena las letras para formar la palabra correcta. Si aciertas, verás la definición.';
+                    break;
+                case 'acertijo':
+                    instrucciones = 'Relaciona la representación visual con su concepto.';
+                    break;
+                case 'globos':
+                    instrucciones = 'Explota el globo con la respuesta correcta. ¡Los globos suben muy lentamente!';
+                    break;
+                default:
+                    instrucciones = 'Completa la actividad.';
+            }
+
+            let html = `
+                <div class="glass-card" style="margin-bottom:16px;">
+                    <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-bottom:8px;">
+                        <span class="badge" style="background:var(--unad-orange); color:#050A30; padding:4px 16px;">🏅 ${juego.insignia}</span>
+                        <span style="font-size:0.85rem; opacity:0.7; color:var(--unad-text-secondary);">${juego.desc}</span>
+                    </div>
+                    <div style="background:rgba(255,255,255,0.02); border-radius:12px; padding:16px 20px; margin:12px 0; border-left:4px solid var(--unad-orange); font-size:0.95rem; color:var(--unad-text-secondary);">
+                        <strong style="color:var(--unad-orange);">📌 Instrucciones:</strong> ${instrucciones}
+                        ${juego.tiempo > 0 ? ` Tienes ${Math.floor(juego.tiempo/60)} min ${juego.tiempo%60} seg.` : ' Sin límite de tiempo.'}
+                    </div>
+                    <button class="btn btn-primary" onclick="comenzarJuego()" id="btn-comenzar-juego">
+                        <i class="fas fa-play"></i> Comenzar
+                    </button>
+                </div>
+                <div id="juego-contenido"></div>
+            `;
+            container.innerHTML = html;
+        }
+
+        function comenzarJuego() {
+            document.getElementById('btn-comenzar-juego').disabled = true;
+            const juego = juegoActual;
+            const container = document.getElementById('juego-contenido');
+            actividadEnCurso = true;
+            penalizaciones = 0;
+            document.getElementById('fraud-overlay').classList.remove('visible');
+
+            // TODAS LAS ACTIVIDADES TIENEN TIEMPO
+            tiempoTotal = juego.tiempo || 60; // si no tiene, 60 segundos por defecto
+            tiempoRestante = tiempoTotal;
+            iniciarTemporizador();
+
+            switch (juego.tipo) {
+                case 'adivinanza':
+                    renderAdivinanza(container, juego);
+                    break;
+                case 'completar':
+                    renderCompletar(container, juego);
+                    break;
+                case 'ordenar':
+                    renderOrdenar(container, juego);
+                    break;
+                case 'froggy':
+                    renderFroggy(container, juego);
+                    break;
+                case 'memoryvisual':
+                    renderMemoryVisual(container, juego);
+                    break;
+                case 'anagrama':
+                    renderAnagrama(container, juego);
+                    break;
+                case 'acertijo':
+                    renderAcertijo(container, juego);
+                    break;
+                case 'globos':
+                    renderGlobos(container, juego);
+                    break;
+                default:
+                    container.innerHTML = '<p>Juego no disponible.</p>';
+            }
+        }
+
+        // ============================================================
+        //  TEMPORIZADOR
+        // ============================================================
+        function iniciarTemporizador() {
+            if (timerInterval) clearInterval(timerInterval);
+            const timerDisplay = document.getElementById('act-timer');
+            timerDisplay.textContent = '⏱️ ' + formatTime(tiempoRestante);
+
+            timerInterval = setInterval(() => {
+                tiempoRestante--;
+                if (tiempoRestante <= 0) {
+                    tiempoRestante = 0;
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+                    timerDisplay.textContent = '⏱️ 00:00';
+                    timerDisplay.className = 'timer-display danger';
+                    alert('⏰ ¡Tiempo agotado!');
+                    finalizarJuego();
+                    return;
+                }
+                timerDisplay.textContent = '⏱️ ' + formatTime(tiempoRestante);
+            }, 1000);
+        }
+
+        function formatTime(seconds) {
+            const m = Math.floor(seconds / 60);
+            const s = seconds % 60;
+            return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+        }
+
+        // ============================================================
+        //  MEMORY VISUAL - 8 PARES
+        // ============================================================
+        function renderMemoryVisual(container, juego) {
+            const pares = juego.data.pares;
+            const totalPares = pares.length;
+            let cartas = [];
+            pares.forEach((p, idx) => {
+                cartas.push({ id: idx, tipo: 'concepto', texto: p.texto, par: idx });
+                cartas.push({ id: idx, tipo: 'icono', texto: p.icono, par: idx });
+            });
+            cartas.sort(() => Math.random() - 0.5);
+
+            let encontrados = 0;
+            let seleccionadas = [];
+            let bloqueado = false;
+
+            let html = `<div class="glass-card">
+                <p style="opacity:0.7; margin-bottom:16px; color:var(--unad-text-secondary); font-size:1.1rem;">🔍 Encuentra las 8 parejas: <strong>Concepto ↔ Imagen</strong></p>
+                <div class="memory-grid">`;
+            cartas.forEach((c, idx) => {
+                const esIcono = c.tipo === 'icono';
+                html += `<div class="memory-card" data-idx="${idx}" data-par="${c.par}" data-tipo="${c.tipo}" onclick="voltearMemoryVisual(this, ${idx})">
+                            <div class="front">${esIcono ? '🖼️' : '📄'}<span>${esIcono ? 'Imagen' : 'Concepto'}</span></div>
+                            <div class="back">
+                                ${esIcono ? `<span class="icono-grande">${c.texto}</span>` : `<span class="texto-concepto">${c.texto}</span>`}
+                                ${esIcono ? '<span style="font-size:0.6rem; color:var(--unad-text-secondary);">(Imagen)</span>' : ''}
+                            </div>
+                        </div>`;
+            });
+            html += `</div>
+                <p style="margin-top:16px; text-align:center; color:var(--unad-text-secondary); font-size:1rem;">Parejas encontradas: <span id="memory-visual-count" style="color:var(--unad-orange); font-weight:700;">0</span>/${totalPares}</p>
+                <button class="btn btn-success mt-16" onclick="finalizarMemoryVisual()" id="btn-finalizar-memory-visual" disabled><i class="fas fa-check"></i> Finalizar</button>
+            </div>`;
+            container.innerHTML = html;
+
+            window.voltearMemoryVisual = function(el, idx) {
+                if (bloqueado || el.classList.contains('matched')) return;
+                if (seleccionadas.length === 2) return;
+                sound.flip();
+                el.classList.add('flipped');
+                seleccionadas.push(el);
+
+                if (seleccionadas.length === 2) {
+                    bloqueado = true;
+                    const c1 = seleccionadas[0];
+                    const c2 = seleccionadas[1];
+                    const par1 = parseInt(c1.dataset.par);
+                    const par2 = parseInt(c2.dataset.par);
+                    const tipo1 = c1.dataset.tipo;
+                    const tipo2 = c2.dataset.tipo;
+
+                    if (par1 === par2 && tipo1 !== tipo2) {
+                        c1.classList.add('matched');
+                        c2.classList.add('matched');
+                        encontrados++;
+                        sound.match();
+                        document.getElementById('memory-visual-count').textContent = encontrados;
+                        if (encontrados === totalPares) {
+                            document.getElementById('btn-finalizar-memory-visual').disabled = false;
+                            sound.victory();
+                        }
+                        seleccionadas = [];
+                        bloqueado = false;
+                    } else {
+                        sound.wrong();
+                        setTimeout(() => {
+                            c1.classList.remove('flipped');
+                            c2.classList.remove('flipped');
+                            seleccionadas = [];
+                            bloqueado = false;
+                        }, 800);
+                    }
+                }
+            };
+
+            window.finalizarMemoryVisual = function() {
+                if (encontrados === totalPares) {
+                    respuestaParcial['aciertos'] = totalPares;
+                    respuestaParcial['total'] = totalPares;
+                    finalizarJuego();
+                }
+            };
+        }
+
+        // ============================================================
+        //  COMPLETAR FRASES - CON PISTA EN FORMA DE ACERTIJO
+        // ============================================================
+        function renderCompletar(container, juego) {
+            const frases = juego.data.frases;
+            let idx = 0;
+            let aciertos = 0;
+            let pistaUsada = false;
+            const total = frases.length;
+
+            function mostrarFrase() {
+                if (idx >= total) {
+                    respuestaParcial['aciertos'] = aciertos;
+                    respuestaParcial['total'] = total;
+                    finalizarJuego();
+                    return;
+                }
+                const f = frases[idx];
+                const textoConHueco = f.texto.replace('_________', '______');
+                let html = `<div class="glass-card">
+                    <p style="font-size:1.2rem; text-align:center; opacity:0.6; color:var(--unad-text-secondary);">${idx+1}/${total}</p>
+                    <p style="font-size:1.1rem; font-family:var(--fuente-texto); margin:16px 0; text-align:center;">${textoConHueco}</p>
+                    ${pistaUsada ? `<p style="text-align:center; font-size:0.9rem; color:var(--unad-orange);"><i class="fas fa-lightbulb"></i> Pista: ${f.pista_acertijo}</p>` : ''}
+                    <div style="display:flex; gap:12px; margin-top:16px; justify-content:center; flex-wrap:wrap;">
+                        <input type="text" id="respuesta-input-${idx}" placeholder="Escribe la palabra..." style="padding:12px 18px; border-radius:12px; border:1px solid var(--unad-border); background:rgba(255,255,255,0.04); color:var(--unad-text); font-size:1rem; flex:1; min-width:200px;">
+                        <button class="btn btn-primary" onclick="verificarCompletar(${idx})" style="padding:10px 24px;">Verificar</button>
+                        ${!pistaUsada ? `<button class="btn btn-outline" onclick="usarPistaCompletar(${idx})" style="padding:10px 18px; font-size:0.8rem;"><i class="fas fa-lightbulb"></i> Pista</button>` : ''}
+                    </div>
+                </div>`;
+                container.innerHTML = html;
+
+                window.usarPistaCompletar = function() {
+                    pistaUsada = true;
+                    mostrarFrase();
+                };
+
+                window.verificarCompletar = function(id) {
+                    const input = document.getElementById(`respuesta-input-${id}`);
+                    const respuesta = input.value.trim().toLowerCase();
+                    const correcta = f.respuesta.toLowerCase();
+                    const btns = container.querySelectorAll('.btn');
+                    btns.forEach(b => b.disabled = true);
+                    if (respuesta === correcta) {
+                        input.style.borderColor = '#2EC4B6';
+                        input.style.color = '#2EC4B6';
+                        aciertos++;
+                        sound.correct();
+                        setTimeout(() => { idx++;
+                            pistaUsada = false;
+                            mostrarFrase(); }, 1000);
+                    } else {
+                        input.style.borderColor = '#E84855';
+                        input.style.color = '#E84855';
+                        sound.wrong();
+                        // No mostramos la respuesta correcta, solo la pista si está disponible
+                        if (!pistaUsada) {
+                            input.placeholder = '💡 Usa la pista para ayudarte';
+                        }
+                        // El juego sigue, pero no se muestra la respuesta correcta
+                        setTimeout(() => {
+                            // Si el usuario quiere seguir, debe usar la pista
+                            if (!pistaUsada) {
+                                // Mostrar el botón de pista nuevamente
+                                const pistaBtn = container.querySelector('.btn-outline');
+                                if (pistaBtn) pistaBtn.style.display = 'inline-block';
+                            }
+                        }, 500);
+                    }
+                };
+            }
+            mostrarFrase();
+        }
+
+        // ============================================================
+        //  ORDENAR PALABRAS (ANAGRAMA) - CON DEFINICIÓN AL ACERTAR
+        // ============================================================
+        function renderAnagrama(container, juego) {
+            const palabras = juego.data.palabras;
+            let idx = 0;
+            let aciertos = 0;
+            const total = palabras.length;
+
+            function mostrarAnagrama() {
+                if (idx >= total) {
+                    respuestaParcial['aciertos'] = aciertos;
+                    respuestaParcial['total'] = total;
+                    finalizarJuego();
+                    return;
+                }
+                const p = palabras[idx];
+                let html = `<div class="glass-card">
+                    <p style="font-size:1.2rem; text-align:center; opacity:0.6; color:var(--unad-text-secondary);">${idx+1}/${total}</p>
+                    <div style="text-align:center; font-size:2rem; letter-spacing:8px; margin:16px 0; font-weight:700; color:var(--unad-orange);">${p.desordenada}</div>
+                    <p style="text-align:center; font-size:0.9rem; color:var(--unad-text-secondary);"><i class="fas fa-lightbulb"></i> Pista: ${p.pista}</p>
+                    <div style="display:flex; gap:12px; margin-top:16px; justify-content:center; flex-wrap:wrap;">
+                        <input type="text" id="anagrama-input-${idx}" placeholder="Escribe la palabra..." style="padding:12px 18px; border-radius:12px; border:1px solid var(--unad-border); background:rgba(255,255,255,0.04); color:var(--unad-text); font-size:1rem; flex:1; min-width:200px; text-transform:uppercase;">
+                        <button class="btn btn-primary" onclick="verificarAnagrama(${idx})" style="padding:10px 24px;">Verificar</button>
+                    </div>
+                    <div id="definicion-container-${idx}" style="margin-top:12px; display:none; background:rgba(46,196,182,0.05); padding:12px; border-radius:12px; border-left:3px solid #2EC4B6;"></div>
+                </div>`;
+                container.innerHTML = html;
+
+                window.verificarAnagrama = function(id) {
+                    const input = document.getElementById(`anagrama-input-${id}`);
+                    const respuesta = input.value.trim().toUpperCase();
+                    const correcta = p.correcta.toUpperCase();
+                    const btns = container.querySelectorAll('.btn');
+                    btns.forEach(b => b.disabled = true);
+                    const defContainer = document.getElementById(`definicion-container-${id}`);
+
+                    if (respuesta === correcta) {
+                        input.style.borderColor = '#2EC4B6';
+                        input.style.color = '#2EC4B6';
+                        aciertos++;
+                        sound.correct();
+                        // Mostrar definición y concepto
+                        if (defContainer) {
+                            defContainer.style.display = 'block';
+                            defContainer.innerHTML = `
+                                <strong style="color:#2EC4B6;">✅ ¡Correcto!</strong>
+                                <p style="margin-top:4px; color:var(--unad-text);"><strong>Concepto:</strong> ${p.correcta}</p>
+                                <p style="color:var(--unad-text-secondary);"><strong>Definición:</strong> ${p.definicion}</p>
+                                <p style="font-size:0.8rem; color:var(--unad-text-secondary); margin-top:4px;">💡 Recuerda esta definición para las siguientes actividades.</p>
+                            `;
+                        }
+                        setTimeout(() => { idx++;
+                            mostrarAnagrama(); }, 2000);
+                    } else {
+                        input.style.borderColor = '#E84855';
+                        input.style.color = '#E84855';
+                        sound.wrong();
+                        // No se muestra la respuesta correcta
+                        if (defContainer) {
+                            defContainer.style.display = 'block';
+                            defContainer.style.borderLeftColor = '#E84855';
+                            defContainer.style.background = 'rgba(232,72,85,0.05)';
+                            defContainer.innerHTML = `
+                                <p style="color:var(--coral);">❌ Incorrecto. Sigue intentando.</p>
+                                <p style="color:var(--unad-text-secondary); font-size:0.9rem;">💡 Revisa la pista: "${p.pista}"</p>
+                            `;
+                        }
+                        setTimeout(() => {
+                            // Rehabilitar para reintentar
+                            btns.forEach(b => b.disabled = false);
+                            if (defContainer) {
+                                defContainer.style.display = 'none';
+                                defContainer.style.borderLeftColor = '#2EC4B6';
+                                defContainer.style.background = 'rgba(46,196,182,0.05)';
+                            }
+                            input.style.borderColor = '';
+                            input.style.color = '';
+                            input.value = '';
+                            input.focus();
+                        }, 1500);
+                    }
+                };
+            }
+            mostrarAnagrama();
+        }
+
+        // ============================================================
+        //  ORDENAR FILAS CON CONTEXTO
+        // ============================================================
+        function renderOrdenar(container, juego) {
+            const filas = juego.data.filas;
+            let idx = 0;
+            let aciertos = 0;
+            const total = filas.length;
+
+            function mostrarFila() {
+                if (idx >= total) {
+                    respuestaParcial['aciertos'] = aciertos;
+                    respuestaParcial['total'] = total;
+                    finalizarJuego();
+                    return;
+                }
+                const f = filas[idx];
+                const shuffled = [...f.items].sort(() => Math.random() - 0.5);
+                let html = `<div class="glass-card">
+                    <p style="font-size:1.2rem; text-align:center; opacity:0.6; color:var(--unad-text-secondary);">${idx+1}/${total}</p>
+                    <div style="background:rgba(255,109,0,0.05); padding:12px 16px; border-radius:12px; margin-bottom:12px; border-left:3px solid var(--unad-orange);">
+                        <p style="font-size:0.95rem; color:var(--unad-text-secondary);"><strong style="color:var(--unad-orange);">📋 Contexto:</strong> ${f.contexto}</p>
+                    </div>
+                    <p style="text-align:center; margin-bottom:12px; color:var(--unad-text-secondary);">🔄 Arrastra los elementos al orden correcto (1, 2, 3...)</p>
+                    <div id="ordenar-container" style="display:flex; flex-direction:column; gap:8px; max-width:400px; margin:0 auto;">
+                        ${shuffled.map((item, i) => `
+                            <div class="ordenar-item" draggable="true" data-pos="${i}" data-text="${item}" style="padding:12px 20px; background:rgba(255,255,255,0.04); border-radius:12px; border:1px solid var(--unad-border); cursor:grab; text-align:center; font-weight:600; transition:all 0.2s;">${item}</div>
+                        `).join('')}
+                    </div>
+                    <button class="btn btn-primary mt-16" onclick="verificarOrdenar()" style="width:100%;">Verificar orden</button>
+                </div>`;
+                container.innerHTML = html;
+
+                const containerDrag = document.getElementById('ordenar-container');
+                let draggedItem = null;
+                containerDrag.querySelectorAll('.ordenar-item').forEach(item => {
+                    item.addEventListener('dragstart', (e) => { draggedItem = item;
+                        item.style.opacity = '0.4'; });
+                    item.addEventListener('dragend', () => { if (draggedItem) draggedItem.style.opacity = '1'; });
+                    item.addEventListener('dragover', (e) => e.preventDefault());
+                    item.addEventListener('drop', (e) => {
+                        e.preventDefault();
+                        if (draggedItem && draggedItem !== item) {
+                            const parent = containerDrag;
+                            const children = Array.from(parent.children);
+                            const fromIndex = children.indexOf(draggedItem);
+                            const toIndex = children.indexOf(item);
+                            if (fromIndex < toIndex) parent.insertBefore(draggedItem, item.nextSibling);
+                            else parent.insertBefore(draggedItem, item);
+                        }
+                    });
+                });
+
+                window.verificarOrdenar = function() {
+                    const children = containerDrag.querySelectorAll('.ordenar-item');
+                    const ordenActual = Array.from(children).map(el => el.dataset.text);
+                    const ordenCorrecto = f.items;
+                    let correcto = true;
+                    for (let i = 0; i < ordenCorrecto.length; i++) {
+                        if (ordenActual[i] !== ordenCorrecto[i]) { correcto = false; break; }
+                    }
+                    if (correcto) {
+                        children.forEach(el => { el.style.borderColor = '#2EC4B6';
+                            el.style.background = 'rgba(46,196,182,0.05)'; });
+                        aciertos++;
+                        sound.victory();
+                    } else {
+                        children.forEach(el => { el.style.borderColor = '#E84855';
+                            el.style.background = 'rgba(232,72,85,0.05)'; });
+                        sound.wrong();
+                        // Mostrar el orden correcto solo al fallar (para que aprenda)
+                        setTimeout(() => {
+                            children.forEach((el, i) => {
+                                el.textContent = `${i+1}. ${ordenCorrecto[i]}`;
+                                el.style.borderColor = '#2EC4B6';
+                                el.style.background = 'rgba(46,196,182,0.05)';
+                            });
+                        }, 1000);
+                    }
+                    document.querySelectorAll('.btn').forEach(b => b.disabled = true);
+                    setTimeout(() => { idx++;
+                        mostrarFila(); }, 2000);
+                };
+            }
+            mostrarFila();
+        }
+
+        // ============================================================
+        //  FROGGY CROSSING CON SONIDOS
+        // ============================================================
+        function renderFroggy(container, juego) {
+            const preguntas = juego.data.preguntas;
+            let qIdx = 0;
+            let aciertos = 0;
+            let posX = 50;
+            const total = preguntas.length;
+
+            function actualizarFroggy() {
+                if (qIdx >= total) {
+                    respuestaParcial['aciertos'] = aciertos;
+                    respuestaParcial['total'] = total;
+                    finalizarJuego();
+                    return;
+                }
+                const p = preguntas[qIdx];
+                const progreso = Math.round((qIdx / total) * 100);
+                const optsMostradas = p.opts.slice(0, 6);
+                let html = `
+                    <div class="glass-card">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                            <span style="color:var(--unad-text-secondary); font-size:1rem;">🐸 Pregunta ${qIdx+1}/${total}</span>
+                            <span style="color:var(--unad-orange); font-weight:700;">✅ ${aciertos}</span>
+                        </div>
+                        <div class="froggy-scene">
+                            <div class="sky"><div class="stars"></div></div>
+                            <div class="ground"></div>
+                            <div class="river"></div>
+                            <div class="lilypad" style="position:absolute;bottom:85px;left:15%;font-size:2.5rem;opacity:0.6;z-index:2;">🪷</div>
+                            <div class="lilypad" style="position:absolute;bottom:85px;left:35%;font-size:2.5rem;opacity:0.6;z-index:2;">🪷</div>
+                            <div class="lilypad" style="position:absolute;bottom:85px;left:55%;font-size:2.5rem;opacity:0.6;z-index:2;">🪷</div>
+                            <div class="lilypad" style="position:absolute;bottom:85px;left:75%;font-size:2.5rem;opacity:0.6;z-index:2;">🪷</div>
+                            <div class="froggy-player">🐸</div>
+                            <div class="progress-track">
+                                <div class="fill" style="width:${progreso}%;"></div>
+                            </div>
+                            <div class="progress-label">${Math.round(progreso)}% del camino</div>
+                        </div>
+                        <div style="margin-top:16px;">
+                            <p style="font-weight:700; font-size:1.15rem; text-align:center; color:var(--unad-text);">${p.q}</p>
+                            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-top:12px;">
+                                ${optsMostradas.map((opt, oi) => `
+                                    <button class="option-btn" onclick="responderFroggy(${oi}, ${p.correcta})" style="text-align:center; padding:12px 10px; font-size:0.9rem;">${opt}</button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML = html;
+
+                window.responderFroggy = function(optIdx, correcta) {
+                    const btns = container.querySelectorAll('.option-btn');
+                    btns.forEach(b => b.disabled = true);
+                    if (optIdx === correcta) {
+                        btns[optIdx].classList.add('correct');
+                        aciertos++;
+                        sound.correct();
+                        posX = Math.min(90, posX + 8);
+                    } else {
+                        btns[optIdx].classList.add('wrong');
+                        sound.wrong();
+                        btns.forEach((b, i) => { if (i === correcta) b.classList.add('correct'); });
+                        posX = Math.max(10, posX - 4);
+                    }
+                    const frog = container.querySelector('.froggy-player');
+                    if (frog) {
+                        frog.style.left = posX + '%';
+                        frog.style.animation = 'none';
+                        setTimeout(() => { frog.style.animation = 'frogBounce 1.5s ease-in-out infinite'; }, 50);
+                    }
+                    const fill = container.querySelector('.progress-track .fill');
+                    if (fill) fill.style.width = Math.round((qIdx + 1) / total * 100) + '%';
+                    const label = container.querySelector('.progress-label');
+                    if (label) label.textContent = Math.round((qIdx + 1) / total * 100) + '% del camino';
+                    setTimeout(() => { qIdx++;
+                        actualizarFroggy(); }, 1200);
+                };
+            }
+            actualizarFroggy();
+        }
+
+        // ============================================================
+        //  GLOBOS - VELOCIDAD MUY LENTA (14s)
+        // ============================================================
+        function renderGlobos(container, juego) {
+            const preguntas = juego.data.preguntas;
+            let qIdx = 0;
+            let aciertos = 0;
+            const total = preguntas.length;
+
+            function mostrarPreguntaGlobo() {
+                if (qIdx >= total) {
+                    respuestaParcial['aciertos'] = aciertos;
+                    respuestaParcial['total'] = total;
+                    finalizarJuego();
+                    return;
+                }
+                const p = preguntas[qIdx];
+                const optsMostradas = p.opts.slice(0, 6);
+                const shuffled = [...optsMostradas].sort(() => Math.random() - 0.5);
+                const selectedOptions = shuffled.slice(0, 5);
+                const correctaTexto = p.opts[p.correcta];
+                if (!selectedOptions.includes(correctaTexto)) {
+                    selectedOptions[Math.floor(Math.random() * selectedOptions.length)] = correctaTexto;
+                }
+
+                const posiciones = [8, 26, 44, 62, 80];
+                const coloresGlobos = ['#FF6D00', '#E36414', '#F5A623', '#FF8C33', '#FFB347'];
+
+                let html = `
+                    <div class="glass-card">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                            <span style="color:var(--unad-text-secondary); font-size:1rem;">🎈 Globo ${qIdx+1}/${total}</span>
+                            <span style="color:var(--unad-orange); font-weight:700;">✅ ${aciertos}</span>
+                        </div>
+                        <p style="font-weight:700; font-size:1.15rem; text-align:center; margin-bottom:12px; color:var(--unad-text);">${p.q}</p>
+                        <div class="balloon-scene">
+                            <div class="sky">
+                                <div class="clouds"></div>
+                                <div class="city"></div>
+                            </div>
+                            <div class="ground"></div>
+                            ${selectedOptions.map((opt, oi) => {
+                                const esCorrecta = opt === p.opts[p.correcta];
+                                return `<div class="balloon" style="left:${posiciones[oi]}%; font-size:4.2rem; background:radial-gradient(circle at 30% 30%, ${coloresGlobos[oi]}, ${coloresGlobos[oi]}dd); border-radius:50% 50% 50% 50% / 40% 40% 60% 60%; box-shadow: inset -10px -10px 30px rgba(0,0,0,0.2), 0 8px 30px rgba(0,0,0,0.3);" data-correct="${esCorrecta}" data-opt="${opt}" onclick="explotarGlobo(this, ${oi}, ${p.correcta}, '${opt}')">
+                                    🎈
+                                    <span class="label">${opt}</span>
+                                </div>`;
+                            }).join('')}
+                            <div class="balloon-pop-hint">💥 ¡Explota el globo correcto! Suben muy lentamente...</div>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML = html;
+
+                window.explotarGlobo = function(el, oi, correcta, opt) {
+                    if (el.classList.contains('popped')) return;
+                    sound.pop();
+                    const btns = container.querySelectorAll('.balloon');
+                    btns.forEach(b => { b.style.animationPlayState = 'paused'; });
+
+                    if (opt === p.opts[correcta]) {
+                        el.style.opacity = '1';
+                        el.style.transform = 'scale(1.5) rotate(-5deg)';
+                        el.innerHTML = '🎉';
+                        el.style.background = 'radial-gradient(circle at 30% 30%, #2EC4B6, #1E9B8E)';
+                        el.style.boxShadow = '0 0 60px rgba(46,196,182,0.6)';
+                        aciertos++;
+                        sound.correct();
+                    } else {
+                        el.style.opacity = '1';
+                        el.style.transform = 'scale(1.3) rotate(5deg)';
+                        el.innerHTML = '💥';
+                        el.style.background = 'radial-gradient(circle at 30% 30%, #E84855, #C9323F)';
+                        el.style.boxShadow = '0 0 60px rgba(232,72,85,0.6)';
+                        sound.wrong();
+                        btns.forEach((b, i) => {
+                            if (b.dataset.correct === 'true' && !b.classList.contains('popped')) {
+                                b.style.opacity = '1';
+                                b.style.transform = 'scale(1.5) rotate(-3deg)';
+                                b.innerHTML = '⭐';
+                                b.style.background = 'radial-gradient(circle at 30% 30%, #2EC4B6, #1E9B8E)';
+                                b.style.boxShadow = '0 0 60px rgba(46,196,182,0.6)';
+                            }
+                        });
+                    }
+                    btns.forEach(b => b.classList.add('popped'));
+                    setTimeout(() => { qIdx++;
+                        mostrarPreguntaGlobo(); }, 2000);
+                };
+            }
+            mostrarPreguntaGlobo();
+        }
+
+        // ============================================================
+        //  OTROS RENDERIZADORES
+        // ============================================================
+        function renderAdivinanza(container, juego) {
+            const items = juego.data.items;
+            let aciertos = 0;
+            let idx = 0;
+            const total = items.length;
+
+            function mostrarItem() {
+                if (idx >= total) {
+                    respuestaParcial['aciertos'] = aciertos;
+                    respuestaParcial['total'] = total;
+                    finalizarJuego();
+                    return;
+                }
+                const item = items[idx];
+                const opts = items.map(i => i.concepto);
+                const shuffled = [...opts].sort(() => Math.random() - 0.5);
+                let html = `<div class="glass-card">
+                    <p style="font-size:1.2rem; text-align:center; opacity:0.6; color:var(--unad-text-secondary);">${idx+1}/${total}</p>
+                    <div style="text-align:center; font-size:5rem; margin:12px 0;">${item.imagen}</div>
+                    <div style="margin-top:16px;">
+                        ${shuffled.map((opt, oi) => `
+                            <button class="option-btn" onclick="responderAdivinanza(${oi}, '${opt}', '${item.concepto}')">${opt}</button>
+                        `).join('')}
+                    </div>
+                </div>`;
+                container.innerHTML = html;
+
+                window.responderAdivinanza = function(oi, opt, correcta) {
+                    const btns = container.querySelectorAll('.option-btn');
+                    btns.forEach(b => b.disabled = true);
+                    if (opt === correcta) {
+                        btns[oi].classList.add('correct');
+                        aciertos++;
+                        sound.correct();
+                    } else {
+                        btns[oi].classList.add('wrong');
+                        sound.wrong();
+                        btns.forEach((b, i) => { if (b.textContent === correcta) b.classList.add('correct'); });
+                    }
+                    setTimeout(() => { idx++;
+                        mostrarItem(); }, 1000);
+                };
+            }
+            mostrarItem();
+        }
+
+        function renderAcertijo(container, juego) {
+            const items = juego.data.items;
+            let aciertos = 0;
+            let idx = 0;
+            const total = items.length;
+
+            function mostrarAcertijo() {
+                if (idx >= total) {
+                    respuestaParcial['aciertos'] = aciertos;
+                    respuestaParcial['total'] = total;
+                    finalizarJuego();
+                    return;
+                }
+                const item = items[idx];
+                const opts = items.map(i => i.concepto);
+                const shuffled = [...opts].sort(() => Math.random() - 0.5);
+                let html = `<div class="glass-card">
+                    <p style="font-size:1.2rem; text-align:center; opacity:0.6; color:var(--unad-text-secondary);">${idx+1}/${total}</p>
+                    <div style="text-align:center; font-size:3rem; margin:12px 0; padding:20px; background:rgba(255,255,255,0.02); border-radius:16px; border:1px solid var(--unad-border);">${item.visual}</div>
+                    <div style="margin-top:16px;">
+                        ${shuffled.map((opt, oi) => `
+                            <button class="option-btn" onclick="responderAcertijo(${oi}, '${opt}', '${item.concepto}')">${opt}</button>
+                        `).join('')}
+                    </div>
+                </div>`;
+                container.innerHTML = html;
+
+                window.responderAcertijo = function(oi, opt, correcta) {
+                    const btns = container.querySelectorAll('.option-btn');
+                    btns.forEach(b => b.disabled = true);
+                    if (opt === correcta) {
+                        btns[oi].classList.add('correct');
+                        aciertos++;
+                        sound.correct();
+                    } else {
+                        btns[oi].classList.add('wrong');
+                        sound.wrong();
+                        btns.forEach((b, i) => { if (b.textContent === correcta) b.classList.add('correct'); });
+                    }
+                    setTimeout(() => { idx++;
+                        mostrarAcertijo(); }, 1000);
+                };
+            }
+            mostrarAcertijo();
+        }
+
+        // ============================================================
+        //  FINALIZAR JUEGO CON INFORME
+        // ============================================================
+        function finalizarJuego() {
+            if (!actividadEnCurso) return;
+            if (timerInterval) { clearInterval(timerInterval);
+                timerInterval = null; }
+            actividadEnCurso = false;
+            document.getElementById('fraud-overlay').classList.remove('visible');
+
+            const juego = juegoActual;
+            const aciertos = respuestaParcial['aciertos'] || 0;
+            const total = respuestaParcial['total'] || 1;
+            const porcentaje = (aciertos / total) * 100;
+            const nota = Math.round((porcentaje / 20) * 10) / 10;
+            // Penalización de 0.1 por cada infracción
+            const notaFinal = Math.max(0, Math.round((nota - penalizaciones) * 10) / 10);
+            const estrellas = porcentaje >= 60 ? 1 : 0;
+            const ins = porcentaje >= 60 ? juego.insignia : null;
+
+            if (estrellas === 1) sound.victory();
+            else sound.defeat();
+
+            let fortalezas = [];
+            let debilidades = [];
+            let autoresReforzar = [];
+            let conceptosReforzar = [];
+
+            if (porcentaje >= 80) {
+                fortalezas.push('✅ Excelente dominio de los conceptos narrativos.');
+                fortalezas.push('✅ Gran capacidad de análisis y asociación teórica.');
+                fortalezas.push('✅ Manejo preciso del vocabulario especializado.');
+            } else if (porcentaje >= 60) {
+                fortalezas.push('✅ Buena comprensión de los conceptos fundamentales.');
+                fortalezas.push('✅ Identificación correcta de varios términos clave.');
+                debilidades.push('📚 Te falta precisión en algunos conceptos específicos.');
+                debilidades.push('📚 Puedes mejorar la asociación entre autores y postulados.');
+                autoresReforzar = juego.autores || ['Garrido Domínguez', 'Cancino Peña', 'Núñez Ramos'];
+                conceptosReforzar = juego.conceptos_clave || [];
+            } else {
+                debilidades.push('📚 Es necesario reforzar los conceptos básicos de narrativa.');
+                debilidades.push('📚 La identificación de autores y sus postulados es un área de oportunidad.');
+                debilidades.push('📚 Requiere mayor práctica en la aplicación de los conceptos.');
+                autoresReforzar = ['Garrido Domínguez', 'Cancino Peña', 'Núñez Ramos', 'Genette', 'Bajtín'];
+                conceptosReforzar = ['Trama', 'Historia', 'Argumento', 'Focalización', 'Cronotopo', 'Analepsis',
+                    'Elipsis', 'Estilo indirecto libre'
+                ];
+            }
+
+            let planMejora = [];
+            if (debilidades.length > 0) {
+                planMejora.push('📖 Revisa las definiciones de los conceptos que fallaste.');
+                planMejora.push('📖 Consulta el módulo 5 prestando especial atención a los autores citados.');
+                autoresReforzar.forEach(a => {
+                    if (a) planMejora.push(`📖 Profundiza en las ideas de ${a} sobre el texto narrativo.`);
+                });
+                conceptosReforzar.forEach(c => {
+                    if (c) planMejora.push(`📖 Refuerza el concepto de "${c}" con ejemplos prácticos.`);
+                });
+                planMejora.push('📖 Practica la identificación de elementos narrativos en cuentos y novelas.');
+                if (porcentaje < 40) {
+                    planMejora.push('📖 Te recomendamos leer nuevamente el módulo completo antes de continuar.');
+                }
+            } else {
+                planMejora.push('🌟 Continúa con el mismo nivel de estudio y profundiza en análisis crítico.');
+                planMejora.push('📖 Explora la aplicación de la narrativa en cine, publicidad y análisis documental.');
+            }
+
+            // Agregar nota sobre penalización
+            if (penalizaciones > 0) {
+                planMejora.push(`⚠️ Has acumulado ${penalizaciones.toFixed(1)} puntos de penalización por intentos de salida. Recuerda mantener la concentración en la actividad.`);
+            }
+
+            if (usuario) {
+                if (!usuario.progreso) usuario.progreso = {};
+                usuario.progreso[juego.id] = {
+                    completado: true,
+                    estrellas: estrellas,
+                    nota: notaFinal,
+                    aciertos: aciertos,
+                    total: total,
+                    insignia: ins,
+                    penalizaciones: penalizaciones,
+                    fortalezas: fortalezas,
+                    debilidades: debilidades,
+                    planMejora: planMejora,
+                    autoresReforzar: autoresReforzar,
+                    conceptosReforzar: conceptosReforzar
+                };
+                if (ins && !usuario.insignias) usuario.insignias = [];
+                if (ins && !usuario.insignias.includes(ins)) usuario.insignias.push(ins);
+                const idx = estudiantes.findIndex(e => e.id === usuario.id);
+                if (idx !== -1) {
+                    estudiantes[idx] = usuario;
+                    localStorage.setItem('estudiantes_narraton2', JSON.stringify(estudiantes));
+                }
+                progreso = usuario.progreso;
+            }
+
+            const container = document.getElementById('juego-contenido');
+            const emoji = estrellas === 1 ? '🌟' : '📚';
+            const mensaje = estrellas === 1 ?
+                `¡Excelente! Has ganado la insignia 🏅 "${juego.insignia}"` :
+                'Sigue practicando para alcanzar el 60% y obtener la insignia.';
+
+            let htmlReporte = `
+                <div class="glass-card" style="text-align:center;">
+                    <h3 style="font-size:2.5rem;">${emoji}</h3>
+                    <p style="font-size:1.2rem; font-weight:700; color:var(--unad-orange);">${mensaje}</p>
+                    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin:20px 0;">
+                        <div style="background:rgba(255,255,255,0.02); padding:12px; border-radius:12px; border:1px solid var(--unad-border);">
+                            <div style="font-size:0.8rem; opacity:0.6; color:var(--unad-text-secondary);">Nota final</div>
+                            <div style="font-size:1.8rem; font-weight:800; color:var(--unad-orange);">${notaFinal.toFixed(1)} / 5.0</div>
+                        </div>
+                        <div style="background:rgba(255,255,255,0.02); padding:12px; border-radius:12px; border:1px solid var(--unad-border);">
+                            <div style="font-size:0.8rem; opacity:0.6; color:var(--unad-text-secondary);">Aciertos</div>
+                            <div style="font-size:1.8rem; font-weight:800; color:#2EC4B6;">${aciertos}/${total}</div>
+                        </div>
+                        <div style="background:rgba(255,255,255,0.02); padding:12px; border-radius:12px; border:1px solid var(--unad-border);">
+                            <div style="font-size:0.8rem; opacity:0.6; color:var(--unad-text-secondary);">Estrella</div>
+                            <div style="font-size:1.8rem; font-weight:800; color:var(--unad-orange);">${'⭐'.repeat(estrellas)}${'☆'.repeat(1-estrellas)}</div>
+                        </div>
+                    </div>
+                    ${penalizaciones > 0 ? `<p style="color:var(--coral); font-size:0.9rem;">⚠️ Penalización aplicada: ${penalizaciones.toFixed(1)} puntos</p>` : ''}
+
+                    <div style="text-align:left; margin-top:16px;">
+                        <div class="reporte-fortalezas">
+                            <h4 style="color:#2EC4B6; margin-bottom:8px;"><i class="fas fa-check-circle"></i> Fortalezas</h4>
+                            <ul style="list-style:none; padding-left:0;">
+                                ${fortalezas.map(f => `<li style="padding:4px 0;">${f}</li>`).join('')}
+                                ${fortalezas.length === 0 ? '<li style="padding:4px 0;">🔹 Identifica elementos básicos de la narrativa.</li>' : ''}
+                            </ul>
+                        </div>
+
+                        ${debilidades.length > 0 ? `
+                        <div class="reporte-debilidades">
+                            <h4 style="color:#E84855; margin-bottom:8px;"><i class="fas fa-exclamation-triangle"></i> Debilidades y temas a mejorar</h4>
+                            <ul style="list-style:none; padding-left:0;">
+                                ${debilidades.map(d => `<li style="padding:4px 0;">${d}</li>`).join('')}
+                            </ul>
+                            ${autoresReforzar.length > 0 ? `<p style="margin-top:8px; font-size:0.9rem;"><strong>Autores para reforzar:</strong> ${autoresReforzar.join(', ')}</p>` : ''}
+                            ${conceptosReforzar.length > 0 ? `<p style="margin-top:4px; font-size:0.9rem;"><strong>Conceptos para reforzar:</strong> ${conceptosReforzar.join(', ')}</p>` : ''}
+                        </div>
+                        ` : ''}
+
+                        <div class="reporte-mejora">
+                            <h4 style="color:var(--unad-orange); margin-bottom:8px;"><i class="fas fa-lightbulb"></i> Plan de mejora</h4>
+                            <ul style="list-style:none; padding-left:0;">
+                                ${planMejora.map(p => `<li style="padding:4px 0;">${p}</li>`).join('')}
+                            </ul>
+                        </div>
+
+                        <div style="margin-top:12px; padding:12px; background:rgba(255,255,255,0.02); border-radius:12px; border:1px solid var(--unad-border);">
+                            <p style="font-size:0.85rem; color:var(--unad-text-secondary);">
+                                <strong>📊 Recomendación general:</strong>
+                                ${porcentaje >= 80 ? 'Tienes un excelente dominio del tema. Te invitamos a profundizar en análisis narrativos más complejos y explorar la transversalidad de la narrativa en otros campos del saber.' :
+                                porcentaje >= 60 ? 'Tienes una buena base. Te recomendamos repasar los conceptos identificados como debilidades y practicar con ejemplos de textos narrativos.' :
+                                'Te recomendamos volver a leer el módulo 5, prestando especial atención a las definiciones de los autores clave y practicando con los ejemplos proporcionados.'}
+                            </p>
+                            <p style="font-size:0.85rem; color:var(--unad-text-secondary); margin-top:4px;">
+                                <strong>🏆 Para tu éxito académico:</strong> Domina estos conceptos para responder de manera crítica y literario-textual en tus evaluaciones.
+                            </p>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary mt-16" onclick="volverMenu()"><i class="fas fa-arrow-left"></i> Volver al taller</button>
+                </div>
+            `;
+            container.innerHTML = htmlReporte;
+            renderMenu();
+        }
+
+        function volverMenu() {
+            mostrarPantalla('screen-menu');
+            renderMenu();
+        }
+
+        // ============================================================
+        //  PANEL DOCENTE
+        // ============================================================
+        function renderPanelDocente() {
+            estudiantes = JSON.parse(localStorage.getItem('estudiantes_narraton2')) || [];
+            const tbody = document.getElementById('docente-tbody');
+            tbody.innerHTML = '';
+            estudiantes.forEach(e => {
+                const prog = e.progreso || {};
+                let sumaNotas = 0;
+                let countNotas = 0;
+                const completados = Object.values(prog).filter(v => v.completado).length;
+                Object.values(prog).forEach(v => {
+                    if (v.nota !== undefined && v.nota !== null) {
+                        sumaNotas += v.nota;
+                        countNotas++;
+                    }
+                });
+                const promedioFinal = countNotas > 0 ? Math.round((sumaNotas / countNotas) * 10) / 10 : 0;
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>${e.nombres} ${e.apellidos}</strong></td>
+                    <td>${e.institucion}</td>
+                    <td>${e.grado}</td>
+                    <td><span style="color:${promedioFinal >= 3 ? '#2EC4B6' : 'var(--unad-orange)'}; font-weight:700;">${promedioFinal.toFixed(1)} / 5.0</span></td>
+                    <td>${completados}/8</td>
+                `;
+                tbody.appendChild(tr);
+            });
+            if (estudiantes.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--unad-text-secondary);">No hay estudiantes registrados.</td></tr>';
+            }
+        }
+
+        function exportarReporte() {
+            estudiantes = JSON.parse(localStorage.getItem('estudiantes_narraton2')) || [];
+            if (estudiantes.length === 0) { alert('No hay datos para exportar.'); return; }
+            let csv = 'Estudiante,Institución,Grado,Género,Promedio Final,Juegos Completados,Insignias\n';
+            estudiantes.forEach(e => {
+                const prog = e.progreso || {};
+                let sumaNotas = 0;
+                let countNotas = 0;
+                Object.values(prog).forEach(v => {
+                    if (v.nota !== undefined && v.nota !== null) {
+                        sumaNotas += v.nota;
+                        countNotas++;
+                    }
+                });
+                const promedioFinal = countNotas > 0 ? Math.round((sumaNotas / countNotas) * 10) / 10 : 0;
+                const completados = Object.values(prog).filter(v => v.completado).length;
+                const insignias = (e.insignias || []).join(';');
+                csv +=                    `"${e.nombres} ${e.apellidos}","${e.institucion}","${e.grado}","${e.genero}",${promedioFinal.toFixed(1)},${completados},"${insignias}"\n`;
+            });
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'reporte_narraton2_estudiantes.csv';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // ============================================================
+        //  INICIALIZACIÓN
+        // ============================================================
+        document.addEventListener('DOMContentLoaded', function() {
+            initFraudDetection();
+            estudiantes = JSON.parse(localStorage.getItem('estudiantes_narraton2')) || [];
+            mostrarPantalla('screen-inicio');
+        });
+    </script>
+</body>
+</html>
